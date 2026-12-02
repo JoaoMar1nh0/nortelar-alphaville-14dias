@@ -20,7 +20,7 @@ body{margin:0;background:#0b111c;color:#e8eef7;font:16px/1.5 Montserrat,-apple-s
 .post{scroll-margin-top:50px;padding-top:34px;margin-top:26px;border-top:8px solid #070b13}
 .ph{display:flex;gap:8px;align-items:center;padding:0 16px;font-size:13px;color:#9fb0c8}
 .ph .fmt{border:1px solid #2c3d5e;border-radius:20px;padding:1px 10px}
-.ph .kw{margin-left:auto;background:#6ea0d8;color:#0b111c;font-weight:600;letter-spacing:.08em;border-radius:20px;padding:2px 11px}
+.ph .kw.off{background:none;color:#9fb0c8;border:1px solid #2c3d5e;font-weight:400;letter-spacing:0}.ph .kw{margin-left:auto;background:#6ea0d8;color:#0b111c;font-weight:600;letter-spacing:.08em;border-radius:20px;padding:2px 11px}
 h2{font-weight:400;font-size:22px;margin:8px 16px 14px}
 .car{position:relative}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -29,7 +29,7 @@ h2{font-weight:400;font-size:22px;margin:8px 16px 14px}
 .count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px;pointer-events:none}
 .dots{display:flex;justify-content:center;gap:5px;padding:10px 0 2px}.dots i{width:6px;height:6px;border-radius:50%;background:#33415c}.dots i.on{background:#6ea0d8}
 .reel{background:#000}.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:88svh;margin:0 auto;background:#000}
-.gridcap{display:flex;gap:12px;align-items:center;padding:12px 16px 0;font-size:13px;color:#9fb0c8}.gridcap img{width:84px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;cursor:zoom-in}
+.note{margin:8px 16px 0;font-size:12.5px;color:#9fb0c8}.gridcap{display:flex;gap:12px;align-items:center;padding:12px 16px 0;font-size:13px;color:#9fb0c8}.gridcap img{width:84px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;cursor:zoom-in}
 .box{margin:16px 16px 0;background:#111a2b;border-radius:12px;padding:14px 16px}
 .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .copy{font:600 13px Montserrat,system-ui;color:#0b111c;background:#e8eef7;border:0;border-radius:8px;padding:6px 14px}
@@ -45,160 +45,116 @@ details .txt{margin-top:10px}.lnk{font-size:13px;overflow-wrap:anywhere;margin:1
 #lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:40px;z-index:2}
 #lb .lc{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;color:#fff;font-size:13px;z-index:2}
 @media(min-width:700px){.wrap{max-width:560px}.post .car,.reel{border-radius:10px;overflow:hidden;margin:0 16px}}
+.rail2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 16px 6px;scrollbar-width:none}.rail2::-webkit-scrollbar{display:none}
+.tc{flex:0 0 78%;max-width:340px;scroll-snap-align:center;background:#111a2b;border-radius:12px;overflow:hidden}
+.tm img,.tm video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;cursor:zoom-in}.tm video{aspect-ratio:9/16}
+.tt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}.tt b{font-weight:600;font-size:16px}.fmt2{font-size:12px;color:#6ea0d8;letter-spacing:.08em;text-transform:uppercase}.pr{font-size:14px;color:#9fb0c8}
+.dl{margin-top:8px;display:block;text-align:center;background:#e8eef7;color:#0b111c;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;padding:10px}
 </style></head><body>
-<div class="top"><b>@nortelaralphaville</b><a href="#destaques">Destaques</a></div>
+<div class="top"><b>@nortelaralphaville</b><span><a href="#trafego">Tráfego</a> · <a href="#destaques">Destaques</a></span></div>
 <div class="wrap">
-<p class="intro">14 posts, um por dia, de 03 a 16/12. Toque numa foto do feed para ir ao post. Arraste para o lado para passar o carrossel e toque na imagem para ver em tela cheia.</p>
+<p class="intro">14 posts, um por dia, de 03 a 16/12, só com material em alta. Toque numa foto do feed para ir ao post. Arraste para o lado para passar o carrossel e toque na imagem para ver em tela cheia.</p>
 <div class="hls"><button class="hl" data-src="d_01_quem-somos_story.jpg"><img src="d_01_quem-somos_capa.jpg" alt=""><span>Quem somos</span></button><button class="hl" data-src="d_02_imoveis_story.jpg"><img src="d_02_imoveis_capa.jpg" alt=""><span>Imóveis</span></button><button class="hl" data-src="d_03_venda_story.jpg"><img src="d_03_venda_capa.jpg" alt=""><span>Venda seu imóvel</span></button><button class="hl" data-src="d_04_alphaville_story.jpg"><img src="d_04_alphaville_capa.jpg" alt=""><span>Alphaville</span></button><button class="hl" data-src="d_05_contato_story.jpg"><img src="d_05_contato_capa.jpg" alt=""><span>Contato</span></button></div>
-<div class="grid"><a href="#p14"><img src="p14_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p13"><img src="p13_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p12"><img src="p12_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p11"><img src="p11_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p10"><img src="p10_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p09"><img src="p09_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p08"><img src="p08_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p07"><img src="p07_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p06"><img src="p06_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p05"><img src="p05_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p04"><img src="p04_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p03"><img src="p03_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p02"><img src="p02_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p01"><img src="p01_01.jpg" alt="" loading="lazy"><b>❐</b></a></div>
-<section id="p01" class="post"><div class="ph"><span class="day">Qua 03/12</span><span class="fmt">Carrossel</span><span class="kw">CAFE</span></div>
-<h2>Novo endereço (fixar)</h2><div class="car"><div class="track"><img src="p01_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p01_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p01_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/3</span></div><div class="dots"><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🔑 A Nortelar chegou a Alphaville!
+<div class="grid"><a href="#p14"><img src="p14_01.jpg" alt="" loading="lazy"></a><a href="#p13"><img src="p13_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p12"><img src="p12_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p11"><img src="p11_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p10"><img src="p10_01.jpg" alt="" loading="lazy"></a><a href="#p09"><img src="p09_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p08"><img src="p08_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p07"><img src="p07_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p06"><img src="p06_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p05"><img src="p05_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p04"><img src="p04_01.jpg" alt="" loading="lazy"></a><a href="#p03"><img src="p03_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#p02"><img src="p02_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#p01"><img src="p01_01.jpg" alt="" loading="lazy"></a></div>
+<section id="trafego" class="post"><h2>Tráfego</h2><p class="intro" style="padding:0 16px">Peças separadas para anúncio. Arraste para o lado, toque no carrossel para ver as imagens e use o botão para baixar.</p><div class="rail2"><div class="tc" data-slides="t_carrossel_2948_alphaville4_01.jpg,t_carrossel_2948_alphaville4_02.jpg,t_carrossel_2948_alphaville4_03.jpg,t_carrossel_2948_alphaville4_04.jpg,t_carrossel_2948_alphaville4_05.jpg,t_carrossel_2948_alphaville4_06.jpg,t_carrossel_2948_alphaville4_07.jpg,t_carrossel_2948_alphaville4_08.jpg,t_carrossel_2948_alphaville4_09.jpg,t_carrossel_2948_alphaville4_10.jpg,t_carrossel_2948_alphaville4_11.jpg,t_carrossel_2948_alphaville4_12.jpg"><div class="tm"><img src="t_carrossel_2948_alphaville4_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 4 (2948)</b><span class="pr">R$ 4.770.000</span><a class="dl" href="t_carrossel_2948_alphaville4.zip" download>Baixar carrossel (.zip, 12 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2922_alphaville4_01.jpg,t_carrossel_2922_alphaville4_02.jpg,t_carrossel_2922_alphaville4_03.jpg,t_carrossel_2922_alphaville4_04.jpg,t_carrossel_2922_alphaville4_05.jpg,t_carrossel_2922_alphaville4_06.jpg,t_carrossel_2922_alphaville4_07.jpg"><div class="tm"><img src="t_carrossel_2922_alphaville4_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 4 (2922)</b><span class="pr">R$ 4.770.000</span><a class="dl" href="t_carrossel_2922_alphaville4.zip" download>Baixar carrossel (.zip, 7 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2789_alphaville9_01.jpg,t_carrossel_2789_alphaville9_02.jpg,t_carrossel_2789_alphaville9_03.jpg,t_carrossel_2789_alphaville9_04.jpg,t_carrossel_2789_alphaville9_05.jpg,t_carrossel_2789_alphaville9_06.jpg,t_carrossel_2789_alphaville9_07.jpg"><div class="tm"><img src="t_carrossel_2789_alphaville9_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 9 (2789)</b><span class="pr">R$ 2.550.000</span><a class="dl" href="t_carrossel_2789_alphaville9.zip" download>Baixar carrossel (.zip, 7 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_genesis1.mp4" poster="t_video_genesis1_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo</span><b>Gênesis 1</b><span class="pr">R$ 6.200.000</span><a class="dl" href="t_video_genesis1.mp4" download>Baixar vídeo (.mp4)</a></div></div><div class="tc"><div class="tm"><video src="t_video_casasolar.mp4" poster="t_video_casasolar_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo</span><b>Burle Marx, Casa Solar (3032)</b><span class="pr">R$ 4.650.000</span><a class="dl" href="t_video_casasolar.mp4" download>Baixar vídeo (.mp4)</a></div></div></div></section>
+<section id="p01" class="post"><div class="ph"><span class="day">Qua 03/12</span><span class="fmt">Foto</span><span class="kw off">sem automação</span></div>
+<h2>Nova unidade (fixar)</h2><div class="car"><div class="track"><img src="p01_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">A Nortelar agora também está em Alphaville.
 
-Depois da City América e de Perdizes, agora a gente também abre portas em Alphaville, no Ed. Montreal Plaza.
+Depois da City América e de Perdizes, abrimos nossa unidade no Ed. Montreal Plaza para cuidar de compra, venda e avaliação de casas nos residenciais da região.
 
-Compra, venda e avaliação de imóveis nos residenciais de Alphaville, com o atendimento e o padrão Nortelar.
-
-📍 Av. Copacabana, 325 | Ed. Montreal Plaza | Conjunto 1115/1116
-
-💬 Comente CAFE e receba nosso endereço e contato no direct.
+📍 Av. Copacabana, 325 | Ed. Montreal Plaza | Conj. 1115/1116
 
 Nortelar Alphaville. Abrindo portas para novas histórias.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra CAFE)</summary><div class="txt">Oi! A Nortelar Alphaville fica na Av. Copacabana, 325, Ed. Montreal Plaza, conjunto 1115/1116. Quer marcar um café com a gente? É só responder aqui.</div><p class="lnk">WhatsApp da unidade (pendente)</p></details></section><section id="p02" class="post"><div class="ph"><span class="day">Qui 04/12</span><span class="fmt">Reels</span><span class="kw">NOVA</span></div>
-<h2>Gênesis 2 (nunca habitada)</h2><div class="reel"><video src="p02_reels.mp4" poster="p02_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p02_capa.jpg" alt="" loading="lazy" data-full="p02_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">✨ 660m², 4 suítes e nunca habitada no Gênesis 2!
+</section><section id="p02" class="post"><div class="ph"><span class="day">Qui 04/12</span><span class="fmt">Reels</span><span class="kw">ALPHA2</span></div>
+<h2>Alphaville 2 (2502)</h2><div class="reel"><video src="p02_reels.mp4" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Sem som: escolher a música do momento na hora de postar.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville 2. 1.012 m² de arquitetura contemporânea.
 
-Uma residência contemporânea entregue totalmente mobiliada e decorada, com vista livre, projeto da Quintas Castaldi Engenharia, interiores da D&#x27;Casa e iluminação de Artur Bezerra.
+Projeto de Ricardo Calejo e Guilherme Gabriel, interiores de Giovana Santi e paisagismo de Juliana Fellin.
 
-🔹 660m² construídos em terreno de 600m²
-🔹 4 suítes com closet e banheira de imersão
-🔹 Living com pé direito duplo e ambientes integrados
-🔹 Home theater, escritório e sala íntima
-🔹 Piscina aquecida e coberta, spa e sauna úmida
-🔹 Espaço gourmet com churrasqueira e fogo de chão
-🔹 Academia e jardim de inverno
-🔹 Automação, som multiroom e persianas automatizadas
-🔹 Acesso por biometria e câmeras de segurança
+🔹 5 suítes e elevador para os três pavimentos
+🔹 Mármore travertino romano nas áreas sociais
+🔹 Cozinha Dell Anno e adega
+🔹 Automação com controle por app e Alexa
+🔹 Energia solar, gerador e aquecimento solar e a gás
+🔹 10 vagas
 
-📍 Gênesis 2 | Alphaville
+📍 Alphaville 2 | Barueri
+💰 R$ 26.000.000
 
-💰 R$ 15.000.000
-
-💬 Comente NOVA e receba o link do imóvel no direct!
+💬 Comente ALPHA2 e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra NOVA)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/3039
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/3039" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/3039</a></p></details></section><section id="p03" class="post"><div class="ph"><span class="day">Sex 05/12</span><span class="fmt">Carrossel</span><span class="kw">POMAR</span></div>
-<h2>Alphaville 11 (2490)</h2><div class="car"><div class="track"><img src="p03_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p03_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_12.jpg" alt="Card 12" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/12</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🌳 270m², 4 quartos e pomar no Alphaville 11!
+<details class="box"><summary>Direct do Gaio (palavra ALPHA2)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-alphaville-02-alphaville-02-barueri/2502
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-alphaville-02-alphaville-02-barueri/2502" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-alphaville-02-alphaville-02-barueri/2502</a></p></details></section><section id="p03" class="post"><div class="ph"><span class="day">Sex 05/12</span><span class="fmt">Carrossel</span><span class="kw">MANSAO</span></div>
+<h2>Tamboré 3 (2891)</h2><div class="car"><div class="track"><img src="p03_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p03_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_12.jpg" alt="Card 12" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/12</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Tamboré 3. Uma casa assinada pela RG Arquitetos, entregue mobiliada e decorada.
 
-Uma casa moderna e pronta para morar, com automação, energia solar e muita luz natural, em uma das localizações mais valorizadas de Alphaville.
+🔹 1.363 m² construídos em terreno de 1.151 m²
+🔹 5 suítes com closet
+🔹 Suíte master com banheiros independentes e banheira
+🔹 Living com pé-direito de 3,95 m
+🔹 Cinema, adega climatizada, academia e sauna
+🔹 Elevador para 8 pessoas
+🔹 7 vagas cobertas
 
-🔹 270m² construídos em terreno de 360m²
-🔹 4 dormitórios, sendo 2 suítes e 1 suíte americana
-🔹 Escritório para home office
-🔹 Sala de TV com lareira
-🔹 Sala de jantar integrada à cozinha
-🔹 Espaço gourmet com churrasqueira
-🔹 Piscina com aquecimento solar
-🔹 Pomar com romã, amora e jabuticaba
-🔹 Automação, energia solar e ar-condicionado em todos os ambientes
-🔹 4 vagas de garagem
+📍 Tamboré 3 | Santana de Parnaíba
+💰 R$ 72.000.000
 
-📍 Alphaville 11 | Santana de Parnaíba
-
-💰 R$ 3.100.000
-
-💬 Comente POMAR e receba o link do imóvel no direct!
+💬 Comente MANSAO e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra POMAR)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-11-alphaville-11-santana-de-parnaiba/2490
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-11-alphaville-11-santana-de-parnaiba/2490" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-11-alphaville-11-santana-de-parnaiba/2490</a></p></details></section><section id="p04" class="post"><div class="ph"><span class="day">Sáb 06/12</span><span class="fmt">Reels</span><span class="kw">SOLAR</span></div>
-<h2>Burle Marx, Casa Solar (3032)</h2><div class="reel"><video src="p04_reels.mp4" poster="p04_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p04_capa.jpg" alt="" loading="lazy" data-full="p04_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">☀️ 345m², 4 suítes e lareira no Residencial Burle Marx!
-
-Uma casa reformada, iluminada e cheia de vida, com living para 3 ambientes, lareira à lenha e sol em cada canto.
-
-🔹 345m² construídos em terreno de 453m²
-🔹 4 suítes, a master com closet
-🔹 Living para 3 ambientes com lareira à lenha
-🔹 Sala íntima de TV e home office
-🔹 Cozinha integrada com planejados
-🔹 Espaço gourmet com churrasqueira
-🔹 Piscina aquecida e horta com árvores frutíferas
-🔹 16 placas solares
-🔹 6 vagas, sendo 3 cobertas, com infraestrutura para carro elétrico
-
-📍 Residencial Burle Marx | Alphaville
-
-💰 R$ 4.650.000 (estuda permuta por apartamento em Alphaville)
-
-💬 Comente SOLAR e receba o link do imóvel no direct!
+<details class="box"><summary>Direct do Gaio (palavra MANSAO)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2891
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2891" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2891</a></p></details></section><section id="p04" class="post"><div class="ph"><span class="day">Sáb 06/12</span><span class="fmt">Foto</span><span class="kw off">sem automação</span></div>
+<h2>Foto: fim de tarde</h2><div class="car"><div class="track"><img src="p04_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Fim de tarde no Tamboré 3.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra SOLAR)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032</a></p></details></section><section id="p05" class="post"><div class="ph"><span class="day">Dom 07/12</span><span class="fmt">Carrossel</span><span class="kw">SINGULAR</span></div>
-<h2>Singular Alphaville (2242)</h2><div class="car"><div class="track"><img src="p05_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p05_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p05_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🏡 230m², 3 suítes com varanda no Singular Alphaville!
+</section><section id="p05" class="post"><div class="ph"><span class="day">Dom 07/12</span><span class="fmt">Reels</span><span class="kw">GENESIS2</span></div>
+<h2>Gênesis 2 (2761)</h2><div class="reel"><video src="p05_reels.mp4" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Sem som: escolher a música do momento na hora de postar.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 2. Vista panorâmica de todos os ambientes sociais.
 
-Casa nova em condomínio de alto padrão da MPD, com projeto moderno e lazer completo para toda a família.
+🔹 1.301 m² construídos
+🔹 4 suítes, a master com escritório, sala de banho e closet duplo
+🔹 Living com lareira e total integração
+🔹 Adega, home theater e sport bar
+🔹 Piscina, sauna, jacuzzi e academia
+🔹 Elevador
+🔹 Totalmente mobiliada
 
-🔹 230m² de área construída
-🔹 3 suítes, todas com varanda
-🔹 5 banheiros
-🔹 Sala de TV e sala de jantar integradas
-🔹 Cozinha e lavanderia espaçosas
-🔹 Persianas automáticas
-🔹 Quintal amplo com espaço para piscina e área gourmet
-🔹 2 vagas cobertas
+📍 Gênesis 2 | Santana de Parnaíba
+💰 R$ 29.900.000
 
-O Singular Alphaville oferece uma estrutura de lazer completa:
-
-🔹 Piscinas adulto e infantil
-🔹 Academia equipada
-🔹 Quadra poliesportiva e de vôlei de areia
-🔹 Sauna, espaço zen e beauty care
-🔹 Coworking, brinquedoteca e playground
-
-📍 Singular Alphaville | Santana de Parnaíba
-
-💰 R$ 2.850.000
-
-💬 Comente SINGULAR e receba o link do imóvel no direct!
+💬 Comente GENESIS2 e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra SINGULAR)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-3-dormitorios-singular-alphaville-singular-alphaville-santana-de-parnaiba/2242
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-3-dormitorios-singular-alphaville-singular-alphaville-santana-de-parnaiba/2242" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-3-dormitorios-singular-alphaville-singular-alphaville-santana-de-parnaiba/2242</a></p></details></section><section id="p06" class="post"><div class="ph"><span class="day">Seg 08/12</span><span class="fmt">Reels</span><span class="kw">ALPHA4</span></div>
-<h2>Alphaville 4 (2922)</h2><div class="reel"><video src="p06_reels.mp4" poster="p06_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p06_capa.jpg" alt="" loading="lazy" data-full="p06_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">✨ 375m², 4 suítes e projeto de Pedro Paes no Alphaville 4!
+<details class="box"><summary>Direct do Gaio (palavra GENESIS2)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761</a></p></details></section><section id="p06" class="post"><div class="ph"><span class="day">Seg 08/12</span><span class="fmt">Carrossel</span><span class="kw">TAMBORE3</span></div>
+<h2>Tamboré 3 (2881)</h2><div class="car"><div class="track"><img src="p06_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p06_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Tamboré 3. Projeto do arquiteto Fernando Poles, com mobiliário de Jade Almeida.
 
-Uma casa novíssima, de arquitetura contemporânea e acabamentos sofisticados, perto da portaria.
+🔹 1.170 m² construídos em terreno de 1.000 m²
+🔹 5 suítes amplas
+🔹 Acabamento em mármore navona
+🔹 Living para 4 ambientes, home theater e adega
+🔹 Elevador e aspiração central
+🔹 Piscina aquecida, sauna e espaço gourmet
+🔹 10 vagas com ponto para carro elétrico
 
-🔹 375m² de área construída
-🔹 4 suítes, todas com closet
-🔹 Suíte master com banheira de imersão, cuba dupla e duchas verticais
-🔹 Living integrado com lareira
-🔹 Home theater independente
-🔹 Escritório privativo
-🔹 Piscina climatizada e aquecimento solar
-🔹 Esquadrias automatizadas e infraestrutura para ar-condicionado
-🔹 4 vagas e depósito na garagem
+📍 Tamboré 3 | Santana de Parnaíba
+💰 R$ 32.000.000
 
-📍 Alphaville 4 | Santana de Parnaíba
-
-💰 R$ 4.770.000
-
-💬 Comente ALPHA4 e receba o link do imóvel no direct!
+💬 Comente TAMBORE3 e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra ALPHA4)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-04-alphaville-04-santana-de-parnaiba/2922
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-04-alphaville-04-santana-de-parnaiba/2922" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-04-alphaville-04-santana-de-parnaiba/2922</a></p></details></section><section id="p07" class="post"><div class="ph"><span class="day">Ter 09/12</span><span class="fmt">Carrossel</span><span class="kw">GUIA</span></div>
-<h2>Guia: antes de comprar</h2><div class="car"><div class="track"><img src="p07_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p07_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/7</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🔑 Antes de comprar casa em Alphaville, olhe estes 5 pontos!
+<details class="box"><summary>Direct do Gaio (palavra TAMBORE3)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2881
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2881" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2881</a></p></details></section><section id="p07" class="post"><div class="ph"><span class="day">Ter 09/12</span><span class="fmt">Carrossel</span><span class="kw off">sem automação</span></div>
+<h2>Guia: antes de comprar</h2><div class="car"><div class="track"><img src="p07_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p07_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/6</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Antes de comprar casa em Alphaville, olhe estes 5 pontos.
 
-São as perguntas que a gente faz em toda visita, antes de indicar uma casa para um cliente.
+São as perguntas que a gente faz em toda visita.
 
 🔹 Onde bate o sol da manhã
 🔹 Posição do lote dentro do residencial
@@ -206,169 +162,97 @@ São as perguntas que a gente faz em toda visita, antes de indicar uma casa para
 🔹 O que a taxa de condomínio realmente inclui
 🔹 Se a construção está averbada na matrícula
 
-Salve para usar na sua próxima visita e mande para quem está procurando casa em Alphaville.
-
-💬 Comente GUIA e receba uma seleção de casas no direct!
+Salve para a sua próxima visita.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra GUIA)</summary><div class="txt">Oi! Separei as casas à venda em Alphaville para você: https://www.potenciaimoveis.com.br/imoveis?status=venda. Me conta o residencial e a faixa de valor que eu te mando as melhores opções.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imoveis?status=venda" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imoveis?status=venda</a></p></details></section><section id="p08" class="post"><div class="ph"><span class="day">Qua 10/12</span><span class="fmt">Carrossel</span><span class="kw">ALPHA10</span></div>
-<h2>Alphaville 10 (3040)</h2><div class="car"><div class="track"><img src="p08_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p08_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy><img src="p08_12.jpg" alt="Card 12" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/12</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🌳 516m², 4 suítes e guest house no Alphaville 10!
+</section><section id="p08" class="post"><div class="ph"><span class="day">Qua 10/12</span><span class="fmt">Reels</span><span class="kw">SOLAIA</span></div>
+<h2>Villa Solaia (2990)</h2><div class="reel"><video src="p08_reels.mp4" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Sem som: escolher a música do momento na hora de postar.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Villa Solaia. Casa nova, pronta para receber a sua mudança.
 
-Arquitetura autoral da arquiteta Leonice Alves, em terreno plano de 837m², com acabamentos nobres e muita luz natural.
+🔹 480 m² construídos em terreno de 576 m²
+🔹 5 suítes e escritório no térreo
+🔹 Marcenaria em toda a casa
+🔹 Ar-condicionado Daikin em todos os ambientes
+🔹 Automação e persianas elétricas
+🔹 Piscina e churrasqueira
 
-🔹 516m² construídos em terreno plano de 837m²
-🔹 4 amplas suítes na casa principal
-🔹 Living amplo com pé direito duplo
-🔹 Portobello, Castelatto, Deca e madeira Cumaru
-🔹 Climatização e aspiração central
-🔹 Infraestrutura para elevador
-🔹 Piscina com jardim integrado
-🔹 Guest house independente com cozinha e suíte
+📍 Villa Solaia | Barueri
+💰 R$ 12.900.000
 
-📍 Alphaville 10 | Santana de Parnaíba
-
-💰 R$ 7.990.000
-
-💬 Comente ALPHA10 e receba o link do imóvel no direct!
+💬 Comente SOLAIA e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra ALPHA10)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-10-alphaville-10-santana-de-parnaiba/3040
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-10-alphaville-10-santana-de-parnaiba/3040" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-10-alphaville-10-santana-de-parnaiba/3040</a></p></details></section><section id="p09" class="post"><div class="ph"><span class="day">Qui 11/12</span><span class="fmt">Reels</span><span class="kw">TAMBORE</span></div>
-<h2>Tamboré 11 (2954)</h2><div class="reel"><video src="p09_reels.mp4" poster="p09_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p09_capa.jpg" alt="" loading="lazy" data-full="p09_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🎶 Subsolo para 80 convidados, com palco e bar, no Tamboré 11!
+<details class="box"><summary>Direct do Gaio (palavra SOLAIA)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-villa-solaia-villa-solaia-barueri/2990
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-villa-solaia-villa-solaia-barueri/2990" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-villa-solaia-villa-solaia-barueri/2990</a></p></details></section><section id="p09" class="post"><div class="ph"><span class="day">Qui 11/12</span><span class="fmt">Carrossel</span><span class="kw">SOLAR</span></div>
+<h2>Burle Marx, Casa Solar (3032)</h2><div class="car"><div class="track"><img src="p09_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p09_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p09_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/9</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Burle Marx. Uma casa reformada, iluminada e com sol em cada canto.
 
-Uma casa toda mobiliada, com automação total e um subsolo com isolamento acústico pensado para receber.
-
-🔹 710m² de área privativa
-🔹 4 suítes com piso em madeira
-🔹 Suíte master com closet e banheira
-🔹 Living com pé direito duplo, lareira e adega
-🔹 Cozinha com ilha e marcenaria ID Móveis
-🔹 Elevador
-🔹 Piscina aquecida e espaço gourmet
-🔹 Subsolo com palco, bar completo e home theater 4K de 100&quot;
-
-📍 Tamboré 11 | Santana de Parnaíba
-
-💰 R$ 12.700.000
-
-💬 Comente TAMBORE e receba o link do imóvel no direct!
-
-#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra TAMBORE)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-tambore-11-tambore-11-santana-de-parnaiba/2954
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-tambore-11-tambore-11-santana-de-parnaiba/2954" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-tambore-11-tambore-11-santana-de-parnaiba/2954</a></p></details></section><section id="p10" class="post"><div class="ph"><span class="day">Sex 12/12</span><span class="fmt">Carrossel</span><span class="kw">ALPHA9</span></div>
-<h2>Alphaville 9 (2789)</h2><div class="car"><div class="track"><img src="p10_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p10_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p10_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🌳 317m², 4 quartos e piscina no Alphaville 9!
-
-Excelente opção para quem busca segurança e qualidade de vida, com ambientes amplos e quintal gramado.
-
-🔹 317m² de área privativa
-🔹 4 dormitórios, sendo 2 suítes, uma delas no térreo
-🔹 Pé direito alto
-🔹 Salas de estar e jantar integradas
-🔹 Cozinha planejada com despensa
-🔹 Lavabo e varanda
-🔹 Quintal com gramado e piscina
-🔹 4 vagas de garagem
-
-📍 Alphaville 9 | Santana de Parnaíba
-
-💰 R$ 2.550.000
-
-💬 Comente ALPHA9 e receba o link do imóvel no direct!
-
-#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra ALPHA9)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-09-santana-de-parnaiba/2789
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-09-santana-de-parnaiba/2789" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-09-santana-de-parnaiba/2789</a></p></details></section><section id="p11" class="post"><div class="ph"><span class="day">Sáb 13/12</span><span class="fmt">Reels</span><span class="kw">ESQUINA</span></div>
-<h2>Burle Marx, esquina (3029)</h2><div class="reel"><video src="p11_reels.mp4" poster="p11_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p11_capa.jpg" alt="" loading="lazy" data-full="p11_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🏡 450m², 5 suítes e mobiliada na melhor esquina do Burle Marx!
-
-Uma casa pronta para receber, com área de lazer completa e privacidade de esquina.
-
-🔹 450m² construídos em terreno de 598m²
-🔹 5 suítes, uma no térreo
-🔹 Suíte master com closet e jacuzzi
-🔹 Sala para 3 ambientes e sala de TV no andar dos quartos
-🔹 Cozinha integrada ao gourmet interno com sinuca
-🔹 Gourmet externo com fogão a lenha
-🔹 Piscina com prainha e sauna com fechamento em vidro
-🔹 Automação, persianas elétricas e ar-condicionado
-🔹 6 vagas de garagem
-
-📍 Burle Marx | Alphaville
-
-💰 R$ 7.590.000 (mobiliada e decorada)
-
-💬 Comente ESQUINA e receba o link do imóvel no direct!
-
-#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra ESQUINA)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3029
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3029" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3029</a></p></details></section><section id="p12" class="post"><div class="ph"><span class="day">Dom 14/12</span><span class="fmt">Carrossel</span><span class="kw">LISTA</span></div>
-<h2>3 casas até R$ 3,1 mi</h2><div class="car"><div class="track"><img src="p12_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p12_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/5</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🏡 3 casas até R$ 3,1 milhões em Alphaville!
-
-Três opções de casa em residencial fechado, com piscina ou espaço para ela, para quem quer entrar em Alphaville.
-
-🔹 Alphaville 9: 317m², 4 quartos e piscina por R$ 2.550.000
-🔹 Singular Alphaville: 230m², 3 suítes e lazer de clube por R$ 2.850.000
-🔹 Alphaville 11: 270m², 4 quartos e pomar por R$ 3.100.000
-
-Mande para quem está procurando casa em Alphaville.
-
-💬 Comente LISTA e receba os 3 links no direct!
-
-#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra LISTA)</summary><div class="txt">Oi! Aqui estão as 3 casas:
-Alphaville 9: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-09-santana-de-parnaiba/2789
-Singular: https://www.potenciaimoveis.com.br/imovel/venda-casa-3-dormitorios-singular-alphaville-singular-alphaville-santana-de-parnaiba/2242
-Alphaville 11: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-alphaville-11-alphaville-11-santana-de-parnaiba/2490
-Quer visitar alguma? É só responder.</div><p class="lnk">3 links: 2789, 2242 e 2490</p></details></section><section id="p13" class="post"><div class="ph"><span class="day">Seg 15/12</span><span class="fmt">Carrossel</span><span class="kw">GENESIS</span></div>
-<h2>Gênesis 1 (3022)</h2><div class="car"><div class="track"><img src="p13_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p13_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/11</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🌳 700m², 4 suítes e jardim de clube no Gênesis 1!
-
-Arquitetura moderna em um terreno de 904m², com piscina, espaço gourmet e jardins maduros que garantem privacidade.
-
-🔹 700m² de área privativa construída
-🔹 4 suítes e 8 banheiros
-🔹 Salas de estar e jantar com lareira
-🔹 Escritório e lavabo
-🔹 Cozinha com despensa
-🔹 Espaço gourmet e piscina
-🔹 6 vagas de garagem
-
-📍 Gênesis 1 | Santana de Parnaíba
-
-💰 R$ 7.900.000
-
-💬 Comente GENESIS e receba o link do imóvel no direct!
-
-#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra GENESIS)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-01-genesis-01-santana-de-parnaiba/3022
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-01-genesis-01-santana-de-parnaiba/3022" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-01-genesis-01-santana-de-parnaiba/3022</a></p></details></section><section id="p14" class="post"><div class="ph"><span class="day">Ter 16/12</span><span class="fmt">Reels</span><span class="kw">VISTA</span></div>
-<h2>Campos do Conde (2938)</h2><div class="reel"><video src="p14_reels.mp4" poster="p14_poster.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><div class="gridcap"><img src="p14_capa.jpg" alt="" loading="lazy" data-full="p14_capa.jpg"><span>Capa no grid do perfil.<br>Toque para ver grande.</span></div>
-<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🌄 420m², 4 suítes e vista permanente no Campos do Conde!
-
-Casa nova, vendida porteira fechada, pronta para morar desde o primeiro dia.
-
-🔹 420m² construídos em terreno de 412m²
-🔹 4 suítes amplas
-🔹 Escritório, sala íntima e lavabo
-🔹 Cozinha integrada
-🔹 Piscina e área de lazer com banheiro de apoio
+🔹 345 m² construídos em terreno de 453 m²
+🔹 4 suítes, a master com closet
+🔹 Living para 3 ambientes com lareira à lenha
+🔹 Espaço gourmet e piscina aquecida
 🔹 16 placas solares
-🔹 Ar-condicionado em todos os ambientes
-🔹 6 vagas de garagem
+🔹 6 vagas, com infraestrutura para carro elétrico
 
-📍 Campos do Conde | Santana de Parnaíba
+📍 Residencial Burle Marx | Alphaville
+💰 R$ 4.650.000
 
-💰 R$ 6.490.000 (porteira fechada)
-
-💬 Comente VISTA e receba o link do imóvel no direct!
+💬 Comente SOLAR e receba o link do imóvel no direct.
 
 #nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
-<details class="box"><summary>Direct do Gaio (palavra VISTA)</summary><div class="txt">Oi! Que bom que você gostou. Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-campos-do-conde-campos-do-conde-santana-de-parnaiba/2938
-Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-campos-do-conde-campos-do-conde-santana-de-parnaiba/2938" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-campos-do-conde-campos-do-conde-santana-de-parnaiba/2938</a></p></details></section>
+<details class="box"><summary>Direct do Gaio (palavra SOLAR)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-burle-marx-burle-marx-santana-de-parnaiba/3032</a></p></details></section><section id="p10" class="post"><div class="ph"><span class="day">Sex 12/12</span><span class="fmt">Foto</span><span class="kw off">sem automação</span></div>
+<h2>Foto: banho e jardim</h2><div class="car"><div class="track"><img src="p10_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Banho com vista para o jardim. Tamboré 3.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
+</section><section id="p11" class="post"><div class="ph"><span class="day">Sáb 13/12</span><span class="fmt">Reels</span><span class="kw">GENESIS2</span></div>
+<h2>Gênesis 2, a vista (2761)</h2><div class="reel"><video src="p11_reels.mp4" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Sem som: escolher a música do momento na hora de postar.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">A vista da piscina no Gênesis 2.
+
+💬 Comente GENESIS2 e receba o link do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
+<details class="box"><summary>Direct do Gaio (palavra GENESIS2)</summary><div class="txt">Oi! Aqui está o link com todas as fotos e informações: https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761
+Quer agendar uma visita? É só responder esta mensagem.</div><p class="lnk"><a href="https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761" target="_blank" rel="noopener">https://www.potenciaimoveis.com.br/imovel/venda-casa-4-dormitorios-genesis-02-genesis-02-santana-de-parnaiba/2761</a></p></details></section><section id="p12" class="post"><div class="ph"><span class="day">Dom 14/12</span><span class="fmt">Carrossel</span><span class="kw">GENESIS1</span></div>
+<h2>Gênesis 1 (parceria)</h2><div class="car"><div class="track"><img src="p12_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p12_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/11</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 1. Sala com pé-direito duplo, acabamentos nobres e energia solar com bateria.
+
+🔹 437 m² de área privativa
+🔹 5 dormitórios, sendo 4 suítes, todos com closet
+🔹 Espaço gourmet e cozinha integrada
+🔹 Piscina com aquecimento
+🔹 18 placas solares com bateria de 14 kWh
+🔹 Mobiliada nas áreas sociais
+🔹 4 vagas
+
+📍 Gênesis 1 | Alphaville
+💰 R$ 6.200.000
+
+💬 Comente GENESIS1 e receba as fotos completas no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
+<details class="box"><summary>Direct do Gaio (palavra GENESIS1)</summary><div class="txt">Oi! Que bom que você gostou da casa no Gênesis 1. Te mando as fotos completas e os detalhes por aqui. Quer agendar uma visita?</div><p class="lnk">WhatsApp da unidade (pendente)</p></details></section><section id="p13" class="post"><div class="ph"><span class="day">Seg 15/12</span><span class="fmt">Carrossel</span><span class="kw">TOP</span></div>
+<h2>Acima de R$ 25 mi</h2><div class="car"><div class="track"><img src="p13_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p13_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/5</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Três casas acima de R$ 25 milhões em Alphaville.
+
+🔹 Tamboré 3: 1.363 m², 5 suítes, mobiliada, R$ 72.000.000
+🔹 Tamboré 3: 1.170 m², 5 suítes, 10 vagas, R$ 32.000.000
+🔹 Alphaville 2: 1.012 m², 5 suítes, elevador, R$ 26.000.000
+
+💬 Comente TOP e receba os 3 links no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
+<details class="box"><summary>Direct do Gaio (palavra TOP)</summary><div class="txt">Oi! Aqui estão as 3 casas:
+Tamboré 3 (R$ 72 mi): https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2891
+Tamboré 3 (R$ 32 mi): https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-tambore-03-tambore-03-santana-de-parnaiba/2881
+Alphaville 2 (R$ 26 mi): https://www.potenciaimoveis.com.br/imovel/venda-casa-5-dormitorios-alphaville-02-alphaville-02-barueri/2502
+Quer visitar alguma? É só responder.</div><p class="lnk">3 links: 2891, 2881 e 2502</p></details></section><section id="p14" class="post"><div class="ph"><span class="day">Ter 16/12</span><span class="fmt">Foto</span><span class="kw off">sem automação</span></div>
+<h2>Foto: Gênesis 1</h2><div class="car"><div class="track"><img src="p14_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Piscina e jardim no Gênesis 1.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div>
+</section>
 <section id="destaques" class="post"><h2>Destaques</h2><div class="dest"><p class="intro" style="padding:0">O primeiro story de cada destaque. Toque para ver em tela cheia.</p><div class="stories" id="st"></div></div></section>
 </div>
 <div id="lb"><span class="lc"></span><button class="x" aria-label="Fechar">×</button><div class="lt"></div></div>
@@ -385,5 +269,7 @@ document.querySelectorAll('.gridcap img').forEach(im=>im.onclick=()=>open([im.da
 const hl=[...document.querySelectorAll('.hl')],st=document.getElementById('st');
 hl.forEach((b,i)=>{b.onclick=()=>open(hl.map(x=>x.dataset.src),i);const c=document.createElement('button');c.innerHTML='<img loading="lazy" src="'+b.dataset.src+'">'+b.querySelector('span').textContent;c.onclick=b.onclick;st.appendChild(c)});
 document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.closest('.box').querySelector('.txt').innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.box').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',1800)});
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+document.querySelectorAll('.tc[data-slides] .tm img').forEach(im=>im.onclick=()=>open(im.closest('.tc').dataset.slides.split(','),0));
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.tc[data-slides] .tm img').forEach(im=>im.onclick=()=>open(im.closest('.tc').dataset.slides.split(','),0));
+document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 </script></body></html>

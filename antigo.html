@@ -1,0 +1,612 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b111c"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nortelar Alphaville · grade</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#0b111c;color:#e8eef7;font:16px/1.5 Montserrat,-apple-system,system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 0 60px}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,17,28,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid #1c2840;display:flex;justify-content:space-between;align-items:center}
+.top b{font-weight:600;font-size:17px}.top a{color:#9fb0c8;font-size:13px;text-decoration:none}
+.intro{padding:16px 16px 4px;color:#9fb0c8;font-size:14px;margin:0}
+.hls{display:flex;gap:14px;overflow-x:auto;padding:14px 16px 18px;scrollbar-width:none}.hls::-webkit-scrollbar{display:none}
+.hl{all:unset;cursor:pointer;flex:0 0 72px;text-align:center;font-size:11.5px;line-height:1.25;color:#cfd8e6}
+.hl img{display:block;width:68px;height:68px;border-radius:50%;margin:0 auto 6px;border:1.5px solid #3b5078;padding:2px;background:#0b111c}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid a{position:relative;display:block}.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.grid b{position:absolute;top:6px;right:8px;font-size:15px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);font-weight:400}
+.post{scroll-margin-top:50px;padding-top:34px;margin-top:26px;border-top:8px solid #070b13}
+.ph{display:flex;gap:8px;align-items:center;padding:0 16px;font-size:13px;color:#9fb0c8}
+.ph .fmt{border:1px solid #2c3d5e;border-radius:20px;padding:1px 10px}
+.ph .kw.off{background:none;color:#9fb0c8;border:1px solid #2c3d5e;font-weight:400;letter-spacing:0}.ph .kw{margin-left:auto;background:#6ea0d8;color:#0b111c;font-weight:600;letter-spacing:.08em;border-radius:20px;padding:2px 11px}
+h2{font-weight:400;font-size:22px;margin:8px 16px 14px}
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;display:block;background:#111a2b;cursor:zoom-in}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 9px;border-radius:12px;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:5px;padding:10px 0 2px}.dots i{width:6px;height:6px;border-radius:50%;background:#33415c}.dots i.on{background:#6ea0d8}
+.reel{background:#000}.reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:88svh;margin:0 auto;background:#000}
+.note{margin:8px 16px 0;font-size:12.5px;color:#9fb0c8}.gridcap{display:flex;gap:12px;align-items:center;padding:12px 16px 0;font-size:13px;color:#9fb0c8}.gridcap img{width:84px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;cursor:zoom-in}
+.box{margin:16px 16px 0;background:#111a2b;border-radius:12px;padding:14px 16px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.copy{font:600 13px Montserrat,system-ui;color:#0b111c;background:#e8eef7;border:0;border-radius:8px;padding:6px 14px}
+.txt{white-space:pre-wrap;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:" +";color:#6ea0d8}details[open] summary:after{content:" –"}
+details .txt{margin-top:10px}.lnk{font-size:13px;overflow-wrap:anywhere;margin:10px 0 0}a{color:#6ea0d8}
+.dest{padding:0 16px}.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.stories button{all:unset;cursor:zoom-in;font-size:13px;text-align:center}.stories img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;margin-bottom:6px}
+#lb{position:fixed;inset:0;z-index:20;background:#000;display:none}
+#lb.on{display:block}
+#lb .lt{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#lb .lt::-webkit-scrollbar{display:none}
+#lb .lt div{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:40px;z-index:2}
+#lb .lc{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;color:#fff;font-size:13px;z-index:2}
+@media(min-width:700px){.wrap{max-width:560px}.post .car,.reel{border-radius:10px;overflow:hidden;margin:0 16px}}
+.rail2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 16px 6px;scrollbar-width:none}.rail2::-webkit-scrollbar{display:none}
+.tc{flex:0 0 78%;max-width:340px;scroll-snap-align:center;background:#111a2b;border-radius:12px;overflow:hidden}
+.tm img,.tm video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;cursor:zoom-in}.tm video{aspect-ratio:9/16}
+.tt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}.tt b{font-weight:600;font-size:16px}.fmt2{font-size:12px;color:#6ea0d8;letter-spacing:.08em;text-transform:uppercase}.pr{font-size:14px;color:#9fb0c8}
+.dl{margin-top:8px;display:block;text-align:center;background:#e8eef7;color:#0b111c;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;padding:10px}
+.ph .kw.tr{margin-left:0;background:#e8b04a;color:#0b111c}.ph .done{color:#7fd39a;font-size:12.5px;font-weight:600}.isdone h2,.isdone .car,.isdone .reel{opacity:.55}.grid a.pl{outline:2px solid #6ea0d8;outline-offset:-2px}.grid a i{position:absolute;left:6px;bottom:6px;background:#6ea0d8;color:#0b111c;font:600 11px Montserrat,system-ui;font-style:normal;border-radius:10px;padding:1px 7px}.grid a.ar img{filter:saturate(.9)}</style></head><body>
+<div class="top"><b>@nortelaralphaville</b><span><a href="#g01">Próximos</a> · <a href="#trafego">Tráfego</a> · <a href="#destaques">Destaques</a></span></div>
+<div class="wrap">
+<p class="intro">Prévia do feed: os 14 posts planejados (um carrossel e um vídeo por dia) (com data) aparecem em cima dos posts que já estão no ar. Primeiro os imóveis que você mandou agora, depois os que já estavam na grade e ainda não entraram. Toque num post planejado para ver legenda e downloads.</p>
+<div class="hls"><button class="hl" data-src="d_01_quem-somos_story.jpg"><img src="d_01_quem-somos_capa.jpg" alt=""><span>Quem somos</span></button><button class="hl" data-src="d_02_imoveis_story.jpg"><img src="d_02_imoveis_capa.jpg" alt=""><span>Imóveis</span></button><button class="hl" data-src="d_03_venda_story.jpg"><img src="d_03_venda_capa.jpg" alt=""><span>Venda seu imóvel</span></button><button class="hl" data-src="d_04_alphaville_story.jpg"><img src="d_04_alphaville_capa.jpg" alt=""><span>Alphaville</span></button><button class="hl" data-src="d_05_contato_story.jpg"><img src="d_05_contato_capa.jpg" alt=""><span>Contato</span></button></div>
+<p class="intro" style="padding:8px 16px 0;font-size:12.5px"><span style="background:#6ea0d8;color:#0b111c;border-radius:10px;padding:1px 8px;font-weight:600">data</span> planejado · sem marca = já está no ar</p>
+<div class="grid"><a href="#s18" class="pl"><img src="p13_01.jpg" alt="" loading="lazy"><b>❐</b><i>22/12 18h</i></a><a href="#g16" class="pl"><img src="g16_capa.jpg" alt="" loading="lazy"><b>▶</b><i>22/12 12h</i></a><a href="#g12" class="pl"><img src="g12_01.jpg" alt="" loading="lazy"><b>❐</b><i>21/12 18h</i></a><a href="#g15" class="pl"><img src="g15_capa.jpg" alt="" loading="lazy"><b>▶</b><i>21/12 12h</i></a><a href="#g11" class="pl"><img src="g11_01.jpg" alt="" loading="lazy"><b>❐</b><i>20/12 18h</i></a><a href="#g14" class="pl"><img src="g14_capa.jpg" alt="" loading="lazy"><b>▶</b><i>20/12 12h</i></a><a href="#g09" class="pl"><img src="g09_01.jpg" alt="" loading="lazy"><b>❐</b><i>19/12 18h</i></a><a href="#g13" class="pl"><img src="g13_capa.jpg" alt="" loading="lazy"><b>▶</b><i>19/12 12h</i></a><a href="#g08" class="ar"><img src="g08_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#g10" class="pl"><img src="g10_capa.jpg" alt="" loading="lazy"><b>▶</b><i>18/12 12h</i></a><a href="#g04" class="ar"><img src="g04_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#g06" class="ar"><img src="g06_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#g07" class="ar"><img src="g07_01.jpg" alt="" loading="lazy"><b>❐</b></a><a href="#g02" class="ar"><img src="g02_capa.jpg" alt="" loading="lazy"><b>▶</b></a><a href="#g01" class="ar"><img src="g01_01.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f00.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f01.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f02.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f03.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f04.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f05.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f06.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f07.jpg" alt="" loading="lazy"></a><a class="ar"><img src="feed_f08.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f09.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f10.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f11.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f12.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f13.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f14.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f15.jpg" alt="" loading="lazy"><b>❐</b></a><a class="ar"><img src="feed_f16.jpg" alt="" loading="lazy"><b>▶</b></a><a class="ar"><img src="feed_f17.jpg" alt="" loading="lazy"></a></div>
+<section id="g01" class="post isdone"><div class="ph"><span class="day">Ter 15/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">ALPHA3</span></div>
+<h2>Alphaville 3 (CA1612)</h2><div class="car"><div class="track"><img src="g01_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g01_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g01_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa pronta para morar no Residencial Alphaville 3. Mude antes do Natal, com posse imediata.
+
+Totalmente reformada, moderna e nunca habitada após a reforma.
+
+• 320 m² de terreno e 290 m² construídos
+• 4 suítes com closets e armários planejados
+• Salas de TV e jantar ampliadas, living com espaço para lareira
+• Escritório amplo e lavabo em travertino
+• Cozinha em mármore com eletrodomésticos instalados e churrasqueira a carvão
+• Piscina com hidromassagem e LED, jardim com paisagismo
+• Ar-condicionado split inverter em todos os ambientes
+• Persianas blackout automatizadas e janelas antirruído nos quartos
+• Interruptores touch prontos para Alexa e fechadura eletrônica
+• Documentação ok, pronta para financiamento
+
+Venda R$ 4.770.000
+Condomínio R$ 1.122 | IPTU R$ 375/mês
+Ref. CA1612
+
+Comente ALPHA3 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #alphaville3 #casasalphaville #altopadrao #imoveisdeluxo</div></div><a class="dl" style="margin:10px 16px 0" href="g01.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g02" class="post isdone"><div class="ph"><span class="day">Qua 16/12 · 12h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">TAMBORE11</span></div>
+<h2>Tamboré 11 · vista permanente</h2><div class="reel"><video src="g02_prev.mp4" poster="g02_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Prévia leve para ver aqui. Para postar, baixe o original em 1080p no botão abaixo.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Vista permanente para a mata no Tamboré 11.
+
+Casa com 4 suítes pensada para quem quer morar com conforto, design e uma vista que não muda.
+
+• Suíte master com closet, banheira com vista permanente e porta-balcão automatizada
+• Uma suíte com varanda e outra com porta-balcão automatizada
+• Sala de TV, sala de jantar, sala com lareira e escritório
+• Espaço gourmet completo e piscina
+• Aquecimento solar e telas em todas as janelas e portas
+• 345 m² de área privativa e 420 m² de área total
+
+Condomínio com portaria 24h, quadras e playground.
+
+Venda R$ 4.800.000
+
+Comente TAMBORE11 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #tambore11 #casasalphaville #altopadrao #vistapermanente</div></div><a class="dl" style="margin:10px 16px 0" href="https://drive.google.com/file/d/1S1SA0wxmlkk6tlq1SAA9pYO-2aO6qbfA/view" target="_blank" rel="noopener">Baixar vídeo original em 1080p (Drive)</a><a class="dl" style="margin:10px 16px 0" href="g02_capa.jpg" download>Baixar capa do reels</a></section><section id="g07" class="post isdone"><div class="ph"><span class="day">Qua 16/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">CA1114</span></div>
+<h2>CA1114 · fotos</h2><div class="car"><div class="track"><img src="g07_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g07_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g07_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">CA1114 por dentro, do pôr do sol à noite.
+
+Arraste para ver a fachada iluminada, a piscina, o pé-direito duplo, a escada, a cozinha com ilha em mármore, a área gourmet e a suíte com banheira.
+
+• 414 m² construídos e 450 m² de terreno
+• Condomínio em Alphaville rodeado pela natureza
+• Rooftop
+
+Ref. CA1114
+
+Comente CA1114 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g07.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g06" class="post isdone"><div class="ph"><span class="day">Qui 17/12 · 12h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">CA1114</span></div>
+<h2>Alphaville · casa nova (CA1114)</h2><div class="reel"><video src="g06_prev.mp4" poster="g06_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Prévia leve para ver aqui. Para postar, baixe o original em 1080p no botão abaixo.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa nova em Alphaville, pronta para você conhecer.
+
+Arquitetura contemporânea em condomínio rodeado pela natureza, numa alameda tranquila perto da portaria.
+
+• 414 m² construídos em terreno de 450 m²
+• Pé-direito duplo com escada em mármore e guarda-corpo de vidro
+• Living integrado à área gourmet por portas de vidro de piso a teto
+• Piscina com iluminação e paisagismo
+• Rooftop
+
+Ref. CA1114
+
+Comente CA1114 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #casasalphaville #altopadrao #casanova</div></div><a class="dl" style="margin:10px 16px 0" href="https://drive.google.com/file/d/1-UBpaWHKzRW-tj2egNT7i81PUTF0bUBG/view" target="_blank" rel="noopener">Baixar vídeo original em 1080p (Drive)</a><a class="dl" style="margin:10px 16px 0" href="g06_capa.jpg" download>Baixar capa do reels</a></section><section id="g04" class="post isdone"><div class="ph"><span class="day">Qui 17/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">TAMBORE11</span></div>
+<h2>Tamboré 11 · fotos</h2><div class="car"><div class="track"><img src="g04_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g04_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g04_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Tamboré 11, 4 suítes e vista permanente.
+
+Arraste para ver: fachada, piscina, living com pé-direito duplo e lareira, escada em vidro, cozinha integrada e a suíte master com banheira de frente para a mata.
+
+• 345 m² de área privativa e 420 m² de área total
+• 4 suítes, sendo a master com closet e banheira
+• Sala de TV, jantar, lareira e escritório
+• Espaço gourmet completo e piscina
+• Aquecimento solar
+
+Venda R$ 4.800.000
+
+Comente TAMBORE11 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #tambore11 #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g04.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g10" class="post"><div class="ph"><span class="day">Sex 18/12 · 12h</span><span class="fmt">Reels</span><span class="kw">BURLEMARX</span></div>
+<h2>Burle Marx · novo valor</h2><div class="reel"><video src="g10_prev.mp4" poster="g10_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Prévia leve e sem som. Para postar, baixe o original em 4K no botão abaixo e coloque a música pelo app.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Burle Marx, na melhor esquina do condomínio. Novo valor.
+
+Casa vendida mobiliada e decorada, inteira automatizada e pronta para morar.
+
+• 450 m² construídos em terreno de 598 m²
+• 5 suítes, sendo 1 no térreo, e master com closet e jacuzzi
+• Sala para 3 ambientes e sala de TV no andar dos quartos
+• Cozinha integrada ao gourmet interno com mesa de sinuca
+• Piscina com prainha, sauna em vidro e painel de LED na área externa
+• Gourmet externo completo com fogão a lenha
+• 6 vagas
+
+Venda R$ 6.950.000
+Condomínio R$ 2.100 | IPTU R$ 815/mês
+
+Comente BURLEMARX e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #burlemarx #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="https://drive.google.com/file/d/1vBK2pOS56zAx7It6lzi0EfvxC2UyPgWr/view" target="_blank" rel="noopener">Baixar vídeo original 4K (Drive)</a><a class="dl" style="margin:10px 16px 0" href="g10_capa.jpg" download>Baixar capa do reels</a></section><section id="g08" class="post isdone"><div class="ph"><span class="day">Sex 18/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">ITAHYE</span></div>
+<h2>Itahyê (CA0901)</h2><div class="car"><div class="track"><img src="g08_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g08_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g08_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa nova no Residencial Itahyê, em Alphaville.
+
+Projeto moderno, 4 suítes e piscina com deck de madeira olhando para o verde. A casa será entregue totalmente mobiliada.
+
+• 350 m² de área privativa e 422 m² no total
+• 4 suítes e 5 banheiros
+• 4 vagas de garagem
+• Condomínio com segurança 24h, quadra de tênis, fitness, salão de festas, brinquedoteca e playground
+
+Venda R$ 5.000.000
+Ref. CA0901
+
+Comente ITAHYE e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #itahye #casasalphaville #altopadrao #casanova</div></div><a class="dl" style="margin:10px 16px 0" href="g08.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g13" class="post"><div class="ph"><span class="day">Sáb 19/12 · 12h</span><span class="fmt">Reels</span><span class="kw">NEVOA</span></div>
+<h2>Casa nova · Alphaville (vídeo)</h2><div class="reel"><video src="g13_reels.mp4" poster="g13_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Vídeo de fotos em 1080p, sem som: coloque a música pelo app.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa nova em Alphaville, em vídeo.
+
+Fachada clássica, pé-direito duplo com escada iluminada, cozinha com ilha, suítes com closet e piso de madeira, piscina com deck e pergolado.
+
+Venda R$ 5.800.000
+
+Comente NEVOA e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #casanova #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g13_reels.mp4" download>Baixar vídeo 1080p (.mp4)</a><a class="dl" style="margin:10px 16px 0" href="g13_capa.jpg" download>Baixar capa do reels</a></section><section id="g09" class="post"><div class="ph"><span class="day">Sáb 19/12 · 18h</span><span class="fmt">Carrossel</span><span class="kw">CA0321</span></div>
+<h2>Gênesis 2 (CA0321)</h2><div class="car"><div class="track"><img src="g09_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g09_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g09_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 2, no ponto mais tranquilo do condomínio.
+
+Casa contemporânea com apenas 7 meses de uso, entregue mobiliada, com planejados e eletrodomésticos de alto padrão.
+
+• 420 m² construídos em terreno de 490 m²
+• 4 suítes, sendo a master com vista
+• Escritório que pode virar a quinta suíte
+• Automação de iluminação, persianas, ar-condicionado e piscina
+• Energia solar e aquecimento solar instalados
+• 6 vagas, 2 cobertas
+• Final de rua, com máxima privacidade
+
+Venda R$ 5.700.000
+Condomínio R$ 1.800 | IPTU R$ 700/mês
+Ref. CA0321
+
+Comente CA0321 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #genesis2 #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g09.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g14" class="post"><div class="ph"><span class="day">Dom 20/12 · 12h</span><span class="fmt">Reels</span><span class="kw">ITAHYE</span></div>
+<h2>Itahyê (vídeo)</h2><div class="reel"><video src="g14_reels.mp4" poster="g14_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Vídeo de fotos em 1080p, sem som: coloque a música pelo app.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Itahyê em vídeo: casa nova com piscina e vista.
+
+Projeto moderno, 4 suítes e piscina com deck de madeira olhando para o verde. A casa será entregue totalmente mobiliada.
+
+• 350 m² de área privativa e 422 m² no total
+• 4 suítes e 5 banheiros
+• 4 vagas de garagem
+• Condomínio com segurança 24h, quadra de tênis, fitness, salão de festas, brinquedoteca e playground
+
+Venda R$ 5.000.000
+Ref. CA0901
+
+Comente ITAHYE e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #itahye #casasalphaville #altopadrao #casanova</div></div><a class="dl" style="margin:10px 16px 0" href="g14_reels.mp4" download>Baixar vídeo 1080p (.mp4)</a><a class="dl" style="margin:10px 16px 0" href="g14_capa.jpg" download>Baixar capa do reels</a></section><section id="g11" class="post"><div class="ph"><span class="day">Dom 20/12 · 18h</span><span class="fmt">Carrossel</span><span class="kw">ALPHASITIO</span></div>
+<h2>Alphasítio · mobiliada</h2><div class="car"><div class="track"><img src="g11_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g11_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g11_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa mobiliada no Alphasítio, para mudar ainda este ano.
+
+Localização privilegiada, segurança e conforto, perto de tudo. A casa tem piscina com deck, área gourmet, cozinha integrada e suítes com marcenaria.
+
+Venda R$ 4.990.000
+Estuda proposta.
+Avalia permuta por carro, apartamento em São Paulo ou imóvel em Alphaville e nos Tamborés 4, 5 ou 6.
+
+Comente ALPHASITIO e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #alphasitio #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g11.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g15" class="post"><div class="ph"><span class="day">Seg 21/12 · 12h</span><span class="fmt">Reels</span><span class="kw">CA0321</span></div>
+<h2>Gênesis 2 (vídeo)</h2><div class="reel"><video src="g15_reels.mp4" poster="g15_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Vídeo de fotos em 1080p, sem som: coloque a música pelo app.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 2 em vídeo, no ponto mais tranquilo do condomínio.
+
+Casa contemporânea com apenas 7 meses de uso, entregue mobiliada, com planejados e eletrodomésticos de alto padrão.
+
+• 420 m² construídos em terreno de 490 m²
+• 4 suítes, sendo a master com vista
+• Escritório que pode virar a quinta suíte
+• Automação de iluminação, persianas, ar-condicionado e piscina
+• Energia solar e aquecimento solar instalados
+• 6 vagas, 2 cobertas
+• Final de rua, com máxima privacidade
+
+Venda R$ 5.700.000
+Condomínio R$ 1.800 | IPTU R$ 700/mês
+Ref. CA0321
+
+Comente CA0321 e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #genesis2 #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g15_reels.mp4" download>Baixar vídeo 1080p (.mp4)</a><a class="dl" style="margin:10px 16px 0" href="g15_capa.jpg" download>Baixar capa do reels</a></section><section id="g12" class="post"><div class="ph"><span class="day">Seg 21/12 · 18h</span><span class="fmt">Carrossel</span><span class="kw">NEVOA</span></div>
+<h2>Casa nova · Alphaville</h2><div class="car"><div class="track"><img src="g12_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="g12_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading="lazy"><img src="g12_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading="lazy"></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Casa nova em Alphaville, pronta para morar.
+
+Fachada clássica, pé-direito duplo com escada iluminada, cozinha com ilha, suítes com closet e piso de madeira, piscina com deck e pergolado.
+
+Venda R$ 5.800.000
+
+Comente NEVOA e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #casanova #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g12.zip" download>Baixar carrossel (10 cards, .zip)</a></section><section id="g16" class="post"><div class="ph"><span class="day">Ter 22/12 · 12h</span><span class="fmt">Reels</span><span class="kw">ALPHASITIO</span></div>
+<h2>Alphasítio (vídeo)</h2><div class="reel"><video src="g16_reels.mp4" poster="g16_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Vídeo de fotos em 1080p, sem som: coloque a música pelo app.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphasítio em vídeo: casa mobiliada para mudar ainda este ano.
+
+Localização privilegiada, segurança e conforto, perto de tudo. A casa tem piscina com deck, área gourmet, cozinha integrada e suítes com marcenaria.
+
+Venda R$ 4.990.000
+Estuda proposta.
+Avalia permuta por carro, apartamento em São Paulo ou imóvel em Alphaville e nos Tamborés 4, 5 ou 6.
+
+Comente ALPHASITIO e receba todos os detalhes no direct.
+
+Nortelar Imóveis
+
+#nortelar #nortelaralphaville #alphaville #alphasitio #casasalphaville #altopadrao</div></div><a class="dl" style="margin:10px 16px 0" href="g16_reels.mp4" download>Baixar vídeo 1080p (.mp4)</a><a class="dl" style="margin:10px 16px 0" href="g16_capa.jpg" download>Baixar capa do reels</a></section><section id="s18" class="post"><div class="ph"><span class="day">Ter 22/12 · 18h</span><span class="fmt">Carrossel</span><span class="kw">TOP3</span></div>
+<h2>Acima de R$ 25 mi</h2><div class="car"><div class="track"><img src="p13_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p13_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p13_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/5</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Três casas acima de R$ 25 milhões em Alphaville.
+
+🔹 Tamboré 3: 1.363 m², 5 suítes, mobiliada, R$ 72.000.000
+🔹 Tamboré 3: 1.170 m², 5 suítes, 10 vagas, R$ 32.000.000
+🔹 Alphaville 2: 1.012 m², 5 suítes, elevador, R$ 26.000.000
+
+💬 Comente TOP3 e receba os detalhes das 3 casas no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_13.zip" download>Baixar post completo (.zip)</a></section><p class="intro" style="padding-top:40px"><b style="color:#e8eef7">Reserva</b><br>Prontos para entrar quando surgir vídeo novo e manter a grade intercalada.</p><section id="ap15407" class="post"><div class="ph"><span class="day">@nortelarimoveis</span><span class="fmt">Reels</span><span class="kw">AP15407</span></div>
+<h2>Parque São Domingos · AP15407 · R$ 745 mil</h2><div class="reel"><video src="ap15407_prev.mp4" poster="ap15407_capa.jpg" controls playsinline preload="metadata" width="720" height="1280"></video></div><p class="note">Vídeo original do reels, na maior qualidade que o Instagram guarda (720p, com áudio). Prévia leve acima; baixe o original no botão.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">🏡 Novo, zerado e num condomínio que parece resort. Por R$ 745.000,00.
+
+Piscina semiolímpica, sala de massagem, espaço beauty, yoga, assessoria esportiva, coworking e campo de futebol — tudo isso no condomínio.
+
+E o apartamento? Zero uso, 3 quartos, suíte com closet, varanda gourmet e iluminação natural o dia inteiro.
+Parque São Domingos surpreende quem ainda não conhece.
+
+🔹 Destaques do Imóvel:
+🔹 71m² com excelente distribuição
+🔹 3 quartos sendo 1 suíte com closet
+🔹 Varanda gourmet
+🔹 Vista livre pro Parque São Domingos
+🔹 Sol nascente e poente — iluminação natural o dia todo
+🔹 1 vaga de garagem coberta
+🔹 Aceita pet 🐾
+🔹 Apartamento novo — zero uso
+
+Lazer completo: piscina semiolímpica, 2 piscinas infantis, espaço gourmet, salão de festas, coworking, academia, assessoria esportiva, espaço beauty, sala de massagem, sala de yoga, campo de futebol, playground e pet place.
+
+Segurança com reconhecimento facial e monitoramento 24h.
+
+💰 R$ 745.000,00 | Condomínio R$ 503,00/mês
+📍 Código: AP15407-NOR6
+
+Agende sua visita:
+📞 (11) 3972-0000 | (11) 96418-4065
+🌐 www.nortelar.com.br
+
+#nortelar #parquesaodomingos #zonaoestesp #apartamentonovo #imoveissp</div></div><a class="dl pp" style="margin:10px 16px 0" href="#" data-name="ap15407_reels.mp4" data-parts="2">Baixar vídeo (.mp4)</a><a class="dl" style="margin:10px 16px 0" href="ap15407_capa.jpg" download>Baixar capa</a></section><section id="s14" class="post"><div class="ph"><span class="day">Reserva</span><span class="fmt">Carrossel</span><span class="kw">MELVILLE</span></div>
+<h2>Melville, 5 suítes e piscina aquecida</h2><div class="car"><div class="track"><img src="pD5_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="pD5_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="pD5_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/11</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Melville. Terraço gourmet com piscina aquecida e telão externo.
+
+🔹 738 m²
+🔹 5 suítes
+🔹 2 salas de estar, sala de TV e jantar
+🔹 Brinquedoteca e academia completa
+🔹 Sauna e churrasqueira
+🔹 Energia fotovoltaica e aquecimento solar
+
+📍 Melville | Alphaville
+💰 R$ 11.900.000
+
+💬 Comente MELVILLE e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D5.zip" download>Baixar post completo (.zip)</a></section><section id="s16" class="post"><div class="ph"><span class="day">Reserva</span><span class="fmt">Carrossel</span><span class="kw">CASAZERO</span></div>
+<h2>Alphaville Zero, pé-direito duplo e elevador</h2><div class="car"><div class="track"><img src="pD7_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="pD7_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="pD7_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville Zero. Living com pé-direito duplo e piscina em pedra hijau com jardim vertical.
+
+🔹 714 m² de área privativa
+🔹 4 suítes, a master com hidromassagem
+🔹 Elevador, spa e home theater
+🔹 Adega e espaço gourmet
+🔹 Automação
+🔹 6 vagas
+
+📍 Alphaville Zero | Alphaville
+💰 R$ 17.800.000
+
+💬 Comente CASAZERO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D7.zip" download>Baixar post completo (.zip)</a></section><section id="s15" class="post"><div class="ph"><span class="day">Reserva</span><span class="fmt">Foto</span><span class="kw off">sem automação</span></div>
+<h2>Foto: fim de tarde</h2><div class="car"><div class="track"><img src="p04_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Piscina e jardim no Tamboré 3.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_04.zip" download>Baixar post completo (.zip)</a></section><section id="s17" class="post"><div class="ph"><span class="day">Reserva</span><span class="fmt">Foto</span><span class="kw">MANSAO</span></div>
+<h2>Foto: closet</h2><div class="car"><div class="track"><img src="p10_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Acabou a briga por espaço no armário.
+
+Manda pra quem ocupa 3/4 do guarda-roupa.
+
+Closet de uma das 5 suítes da casa no Tamboré 3, projeto RG Arquitetos.
+
+💬 Comente MANSAO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_10.zip" download>Baixar post completo (.zip)</a></section><section id="trafego" class="post"><h2>Tráfego</h2><p class="intro" style="padding:0 16px">Peças separadas para anúncio. Arraste para o lado, toque no carrossel para ver as imagens e use o botão para baixar.</p><div class="rail2"><div class="tc"><div class="tm"><video src="t_video_bm_prev.mp4" poster="t_video_bm_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo completo · novo</span><b>Burle Marx · novo valor</b><span class="pr">Venda R$ 6.950.000 · mobiliada</span><a class="dl pp" href="#" data-name="t_video_bm.mp4" data-parts="6">Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_bm_v1_01.jpg,t_carrossel_bm_v1_02.jpg,t_carrossel_bm_v1_03.jpg,t_carrossel_bm_v1_04.jpg,t_carrossel_bm_v1_05.jpg,t_carrossel_bm_v1_06.jpg,t_carrossel_bm_v1_07.jpg,t_carrossel_bm_v1_08.jpg"><div class="tm"><img src="t_carrossel_bm_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Burle Marx · novo valor</b><span class="pr">Venda R$ 6.950.000 · mobiliada</span><a class="dl" href="t_carrossel_bm_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_gui_v1_01.jpg,t_carrossel_gui_v1_02.jpg,t_carrossel_gui_v1_03.jpg,t_carrossel_gui_v1_04.jpg,t_carrossel_gui_v1_05.jpg,t_carrossel_gui_v1_06.jpg,t_carrossel_gui_v1_07.jpg,t_carrossel_gui_v1_08.jpg"><div class="tm"><img src="t_carrossel_gui_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Alphasítio · mobiliada</b><span class="pr">Venda R$ 4.990.000 · estuda permuta</span><a class="dl" href="t_carrossel_gui_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_gui_v2_01.jpg,t_carrossel_gui_v2_02.jpg,t_carrossel_gui_v2_03.jpg,t_carrossel_gui_v2_04.jpg,t_carrossel_gui_v2_05.jpg,t_carrossel_gui_v2_06.jpg,t_carrossel_gui_v2_07.jpg,t_carrossel_gui_v2_08.jpg"><div class="tm"><img src="t_carrossel_gui_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Alphasítio · mobiliada</b><span class="pr">Venda R$ 4.990.000 · estuda permuta</span><a class="dl" href="t_carrossel_gui_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_nv_v1_01.jpg,t_carrossel_nv_v1_02.jpg,t_carrossel_nv_v1_03.jpg,t_carrossel_nv_v1_04.jpg,t_carrossel_nv_v1_05.jpg,t_carrossel_nv_v1_06.jpg,t_carrossel_nv_v1_07.jpg,t_carrossel_nv_v1_08.jpg"><div class="tm"><img src="t_carrossel_nv_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Casa nova · Alphaville</b><span class="pr">Venda R$ 5.800.000</span><a class="dl" href="t_carrossel_nv_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_nv_v2_01.jpg,t_carrossel_nv_v2_02.jpg,t_carrossel_nv_v2_03.jpg,t_carrossel_nv_v2_04.jpg,t_carrossel_nv_v2_05.jpg,t_carrossel_nv_v2_06.jpg,t_carrossel_nv_v2_07.jpg,t_carrossel_nv_v2_08.jpg"><div class="tm"><img src="t_carrossel_nv_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Casa nova · Alphaville</b><span class="pr">Venda R$ 5.800.000</span><a class="dl" href="t_carrossel_nv_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_ca0901.mp4" poster="t_video_ca0901_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo de fotos (27 s) · novo</span><b>Itahyê · CA0901</b><span class="pr">Venda R$ 5.000.000 · entregue mobiliada</span><a class="dl" href="t_video_ca0901.mp4" download>Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_ca0901_v1_01.jpg,t_carrossel_ca0901_v1_02.jpg,t_carrossel_ca0901_v1_03.jpg,t_carrossel_ca0901_v1_04.jpg,t_carrossel_ca0901_v1_05.jpg,t_carrossel_ca0901_v1_06.jpg,t_carrossel_ca0901_v1_07.jpg,t_carrossel_ca0901_v1_08.jpg"><div class="tm"><img src="t_carrossel_ca0901_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Itahyê · CA0901</b><span class="pr">Venda R$ 5.000.000 · entregue mobiliada</span><a class="dl" href="t_carrossel_ca0901_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_ca0901_v2_01.jpg,t_carrossel_ca0901_v2_02.jpg,t_carrossel_ca0901_v2_03.jpg,t_carrossel_ca0901_v2_04.jpg,t_carrossel_ca0901_v2_05.jpg,t_carrossel_ca0901_v2_06.jpg,t_carrossel_ca0901_v2_07.jpg,t_carrossel_ca0901_v2_08.jpg"><div class="tm"><img src="t_carrossel_ca0901_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Itahyê · CA0901</b><span class="pr">Venda R$ 5.000.000 · entregue mobiliada</span><a class="dl" href="t_carrossel_ca0901_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_ca0321.mp4" poster="t_video_ca0321_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo de fotos (27 s) · novo</span><b>Gênesis 2 · CA0321</b><span class="pr">Venda R$ 5.700.000 · entregue mobiliada</span><a class="dl" href="t_video_ca0321.mp4" download>Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_ca0321_v1_01.jpg,t_carrossel_ca0321_v1_02.jpg,t_carrossel_ca0321_v1_03.jpg,t_carrossel_ca0321_v1_04.jpg,t_carrossel_ca0321_v1_05.jpg,t_carrossel_ca0321_v1_06.jpg,t_carrossel_ca0321_v1_07.jpg,t_carrossel_ca0321_v1_08.jpg"><div class="tm"><img src="t_carrossel_ca0321_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Gênesis 2 · CA0321</b><span class="pr">Venda R$ 5.700.000 · entregue mobiliada</span><a class="dl" href="t_carrossel_ca0321_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_ca0321_v2_01.jpg,t_carrossel_ca0321_v2_02.jpg,t_carrossel_ca0321_v2_03.jpg,t_carrossel_ca0321_v2_04.jpg,t_carrossel_ca0321_v2_05.jpg,t_carrossel_ca0321_v2_06.jpg,t_carrossel_ca0321_v2_07.jpg,t_carrossel_ca0321_v2_08.jpg"><div class="tm"><img src="t_carrossel_ca0321_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Gênesis 2 · CA0321</b><span class="pr">Venda R$ 5.700.000 · entregue mobiliada</span><a class="dl" href="t_carrossel_ca0321_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_a3.mp4" poster="t_video_a3_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo de fotos (27 s) · novo</span><b>Alphaville 3 · CA1612</b><span class="pr">Venda R$ 4.770.000 · posse imediata</span><a class="dl" href="t_video_a3.mp4" download>Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_a3_v1_01.jpg,t_carrossel_a3_v1_02.jpg,t_carrossel_a3_v1_03.jpg,t_carrossel_a3_v1_04.jpg,t_carrossel_a3_v1_05.jpg,t_carrossel_a3_v1_06.jpg,t_carrossel_a3_v1_07.jpg,t_carrossel_a3_v1_08.jpg"><div class="tm"><img src="t_carrossel_a3_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Alphaville 3 · CA1612</b><span class="pr">Venda R$ 4.770.000 · posse imediata</span><a class="dl" href="t_carrossel_a3_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_a3_v2_01.jpg,t_carrossel_a3_v2_02.jpg,t_carrossel_a3_v2_03.jpg,t_carrossel_a3_v2_04.jpg,t_carrossel_a3_v2_05.jpg,t_carrossel_a3_v2_06.jpg,t_carrossel_a3_v2_07.jpg,t_carrossel_a3_v2_08.jpg"><div class="tm"><img src="t_carrossel_a3_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Alphaville 3 · CA1612</b><span class="pr">Venda R$ 4.770.000 · posse imediata</span><a class="dl" href="t_carrossel_a3_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_t11_prev.mp4" poster="t_video_t11_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo completo · novo</span><b>Tamboré 11 · vista permanente</b><span class="pr">Venda R$ 4.800.000</span><a class="dl pp" href="#" data-name="t_video_t11.mp4" data-parts="5">Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_t11_v1_01.jpg,t_carrossel_t11_v1_02.jpg,t_carrossel_t11_v1_03.jpg,t_carrossel_t11_v1_04.jpg,t_carrossel_t11_v1_05.jpg,t_carrossel_t11_v1_06.jpg,t_carrossel_t11_v1_07.jpg,t_carrossel_t11_v1_08.jpg"><div class="tm"><img src="t_carrossel_t11_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Tamboré 11 · vista permanente</b><span class="pr">Venda R$ 4.800.000</span><a class="dl" href="t_carrossel_t11_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_t11_v2_01.jpg,t_carrossel_t11_v2_02.jpg,t_carrossel_t11_v2_03.jpg,t_carrossel_t11_v2_04.jpg,t_carrossel_t11_v2_05.jpg,t_carrossel_t11_v2_06.jpg,t_carrossel_t11_v2_07.jpg,t_carrossel_t11_v2_08.jpg"><div class="tm"><img src="t_carrossel_t11_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Tamboré 11 · vista permanente</b><span class="pr">Venda R$ 4.800.000</span><a class="dl" href="t_carrossel_t11_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_ca1114_prev.mp4" poster="t_video_ca1114_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo completo · novo</span><b>Casa nova Alphaville · CA1114</b><span class="pr">Valor sob consulta</span><a class="dl pp" href="#" data-name="t_video_ca1114.mp4" data-parts="7">Baixar vídeo 1080p (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_ca1114_v1_01.jpg,t_carrossel_ca1114_v1_02.jpg,t_carrossel_ca1114_v1_03.jpg,t_carrossel_ca1114_v1_04.jpg,t_carrossel_ca1114_v1_05.jpg,t_carrossel_ca1114_v1_06.jpg,t_carrossel_ca1114_v1_07.jpg,t_carrossel_ca1114_v1_08.jpg"><div class="tm"><img src="t_carrossel_ca1114_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Casa nova Alphaville · CA1114</b><span class="pr">Valor sob consulta</span><a class="dl" href="t_carrossel_ca1114_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_ca1114_v2_01.jpg,t_carrossel_ca1114_v2_02.jpg,t_carrossel_ca1114_v2_03.jpg,t_carrossel_ca1114_v2_04.jpg,t_carrossel_ca1114_v2_05.jpg,t_carrossel_ca1114_v2_06.jpg,t_carrossel_ca1114_v2_07.jpg,t_carrossel_ca1114_v2_08.jpg"><div class="tm"><img src="t_carrossel_ca1114_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · foto inteira · novo</span><b>Casa nova Alphaville · CA1114</b><span class="pr">Valor sob consulta</span><a class="dl" href="t_carrossel_ca1114_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_solaia35.mp4" poster="t_video_solaia35_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo completo · novo</span><b>Villa Solaia · gestão exclusiva</b><span class="pr">Venda R$ 8.500.000 · Locação R$ 60.000/mês</span><a class="dl" href="t_video_solaia35.mp4" download>Baixar prévia (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_solaia35_v1_01.jpg,t_carrossel_solaia35_v1_02.jpg,t_carrossel_solaia35_v1_03.jpg,t_carrossel_solaia35_v1_04.jpg,t_carrossel_solaia35_v1_05.jpg,t_carrossel_solaia35_v1_06.jpg,t_carrossel_solaia35_v1_07.jpg,t_carrossel_solaia35_v1_08.jpg"><div class="tm"><img src="t_carrossel_solaia35_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Villa Solaia · gestão exclusiva</b><span class="pr">Venda R$ 8.500.000 · Locação R$ 60.000/mês</span><a class="dl" href="t_carrossel_solaia35_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_solaia35_v2_01.jpg,t_carrossel_solaia35_v2_02.jpg,t_carrossel_solaia35_v2_03.jpg,t_carrossel_solaia35_v2_04.jpg,t_carrossel_solaia35_v2_05.jpg,t_carrossel_solaia35_v2_06.jpg,t_carrossel_solaia35_v2_07.jpg,t_carrossel_solaia35_v2_08.jpg"><div class="tm"><img src="t_carrossel_solaia35_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · chamada · novo</span><b>Villa Solaia · gestão exclusiva</b><span class="pr">Venda R$ 8.500.000 · Locação R$ 60.000/mês</span><a class="dl" href="t_carrossel_solaia35_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_ap16685.mp4" poster="t_video_ap16685_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo completo · novo</span><b>Perdizes · Condomínio Kaá (AP16685)</b><span class="pr">R$ 4.350.000</span><a class="dl" href="t_video_ap16685.mp4" download>Baixar prévia (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_ap16685_v1_01.jpg,t_carrossel_ap16685_v1_02.jpg,t_carrossel_ap16685_v1_03.jpg,t_carrossel_ap16685_v1_04.jpg,t_carrossel_ap16685_v1_05.jpg,t_carrossel_ap16685_v1_06.jpg,t_carrossel_ap16685_v1_07.jpg,t_carrossel_ap16685_v1_08.jpg"><div class="tm"><img src="t_carrossel_ap16685_v1_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · faixa · novo</span><b>Perdizes · Condomínio Kaá (AP16685)</b><span class="pr">R$ 4.350.000</span><a class="dl" href="t_carrossel_ap16685_v1.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_ap16685_v2_01.jpg,t_carrossel_ap16685_v2_02.jpg,t_carrossel_ap16685_v2_03.jpg,t_carrossel_ap16685_v2_04.jpg,t_carrossel_ap16685_v2_05.jpg,t_carrossel_ap16685_v2_06.jpg,t_carrossel_ap16685_v2_07.jpg,t_carrossel_ap16685_v2_08.jpg"><div class="tm"><img src="t_carrossel_ap16685_v2_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · chamada · novo</span><b>Perdizes · Condomínio Kaá (AP16685)</b><span class="pr">R$ 4.350.000</span><a class="dl" href="t_carrossel_ap16685_v2.zip" download>Baixar carrossel (.zip, 8 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2990_villasolaia_01.jpg,t_carrossel_2990_villasolaia_02.jpg,t_carrossel_2990_villasolaia_03.jpg,t_carrossel_2990_villasolaia_04.jpg,t_carrossel_2990_villasolaia_05.jpg,t_carrossel_2990_villasolaia_06.jpg,t_carrossel_2990_villasolaia_07.jpg,t_carrossel_2990_villasolaia_08.jpg,t_carrossel_2990_villasolaia_09.jpg,t_carrossel_2990_villasolaia_10.jpg,t_carrossel_2990_villasolaia_11.jpg"><div class="tm"><img src="t_carrossel_2990_villasolaia_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · novo</span><b>Villa Solaia (2990)</b><span class="pr">R$ 12.900.000</span><a class="dl" href="t_carrossel_2990_villasolaia.zip" download>Baixar carrossel (.zip, 11 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_villasolaia.mp4" poster="t_video_villasolaia_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo · novo</span><b>Villa Solaia (2990)</b><span class="pr">R$ 12.900.000</span><a class="dl" href="t_video_villasolaia.mp4" download>Baixar vídeo (.mp4)</a></div></div><div class="tc" data-slides="t_carrossel_2948_alphaville4_01.jpg,t_carrossel_2948_alphaville4_02.jpg,t_carrossel_2948_alphaville4_03.jpg,t_carrossel_2948_alphaville4_04.jpg,t_carrossel_2948_alphaville4_05.jpg,t_carrossel_2948_alphaville4_06.jpg,t_carrossel_2948_alphaville4_07.jpg,t_carrossel_2948_alphaville4_08.jpg,t_carrossel_2948_alphaville4_09.jpg,t_carrossel_2948_alphaville4_10.jpg,t_carrossel_2948_alphaville4_11.jpg,t_carrossel_2948_alphaville4_12.jpg"><div class="tm"><img src="t_carrossel_2948_alphaville4_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 4 (2948)</b><span class="pr">R$ 4.770.000</span><a class="dl" href="t_carrossel_2948_alphaville4.zip" download>Baixar carrossel (.zip, 12 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2922_alphaville4_01.jpg,t_carrossel_2922_alphaville4_02.jpg,t_carrossel_2922_alphaville4_03.jpg,t_carrossel_2922_alphaville4_04.jpg,t_carrossel_2922_alphaville4_05.jpg,t_carrossel_2922_alphaville4_06.jpg,t_carrossel_2922_alphaville4_07.jpg"><div class="tm"><img src="t_carrossel_2922_alphaville4_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 4 (2922)</b><span class="pr">R$ 4.770.000</span><a class="dl" href="t_carrossel_2922_alphaville4.zip" download>Baixar carrossel (.zip, 7 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2789_alphaville9_v4_altopadrao_01.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_02.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_03.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_04.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_05.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_06.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_07.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_08.jpg,t_carrossel_2789_alphaville9_v4_altopadrao_09.jpg"><div class="tm"><img src="t_carrossel_2789_alphaville9_v4_altopadrao_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · alto padrão · novo</span><b>Alphaville 9 (2789) · alto padrão</b><span class="pr">R$ 2.550.000</span><a class="dl" href="t_carrossel_2789_alphaville9_v4_altopadrao.zip" download>Baixar carrossel (.zip, 9 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2789_alphaville9_v2_natural_01.jpg,t_carrossel_2789_alphaville9_v2_natural_02.jpg,t_carrossel_2789_alphaville9_v2_natural_03.jpg,t_carrossel_2789_alphaville9_v2_natural_04.jpg,t_carrossel_2789_alphaville9_v2_natural_05.jpg,t_carrossel_2789_alphaville9_v2_natural_06.jpg,t_carrossel_2789_alphaville9_v2_natural_07.jpg,t_carrossel_2789_alphaville9_v2_natural_08.jpg,t_carrossel_2789_alphaville9_v2_natural_09.jpg"><div class="tm"><img src="t_carrossel_2789_alphaville9_v2_natural_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · natural · novo</span><b>Alphaville 9 (2789) · variação natural</b><span class="pr">R$ 2.550.000</span><a class="dl" href="t_carrossel_2789_alphaville9_v2_natural.zip" download>Baixar carrossel (.zip, 9 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2789_alphaville9_v3_01.jpg,t_carrossel_2789_alphaville9_v3_02.jpg,t_carrossel_2789_alphaville9_v3_03.jpg,t_carrossel_2789_alphaville9_v3_04.jpg,t_carrossel_2789_alphaville9_v3_05.jpg,t_carrossel_2789_alphaville9_v3_06.jpg,t_carrossel_2789_alphaville9_v3_07.jpg"><div class="tm"><img src="t_carrossel_2789_alphaville9_v3_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel · variação · novo</span><b>Alphaville 9 (2789) · fotos novas</b><span class="pr">R$ 2.550.000</span><a class="dl" href="t_carrossel_2789_alphaville9_v3.zip" download>Baixar carrossel (.zip, 7 imagens)</a></div></div><div class="tc" data-slides="t_carrossel_2789_alphaville9_01.jpg,t_carrossel_2789_alphaville9_02.jpg,t_carrossel_2789_alphaville9_03.jpg,t_carrossel_2789_alphaville9_04.jpg,t_carrossel_2789_alphaville9_05.jpg,t_carrossel_2789_alphaville9_06.jpg,t_carrossel_2789_alphaville9_07.jpg"><div class="tm"><img src="t_carrossel_2789_alphaville9_01.jpg" alt="" loading="lazy"></div><div class="tt"><span class="fmt2">Carrossel</span><b>Alphaville 9 (2789)</b><span class="pr">R$ 2.550.000</span><a class="dl" href="t_carrossel_2789_alphaville9.zip" download>Baixar carrossel (.zip, 7 imagens)</a></div></div><div class="tc"><div class="tm"><video src="t_video_genesis1.mp4" poster="t_video_genesis1_capa.jpg" controls playsinline preload="none"></video></div><div class="tt"><span class="fmt2">Vídeo</span><b>Gênesis 1</b><span class="pr">R$ 6.200.000</span><a class="dl" href="t_video_genesis1.mp4" download>Baixar vídeo (.mp4)</a></div></div></section><p class="intro" style="padding-top:40px"><b style="color:#e8eef7">Já postados</b></p><section id="s01" class="post isdone"><div class="ph"><span class="day">Qua 02/12 · 18h</span><span class="fmt">Foto</span><span class="done">✓ postado</span><span class="kw off">sem automação</span></div>
+<h2>Nova unidade (fixar)</h2><div class="car"><div class="track"><img src="p01_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">A Nortelar agora também está em Alphaville.
+
+Depois da City América e de Perdizes, abrimos nossa unidade no Ed. Montreal Plaza para cuidar de compra, venda e avaliação de casas nos residenciais da região.
+
+📍 Av. Copacabana, 325 | Ed. Montreal Plaza | Conj. 1115/1116
+
+Nortelar Alphaville. Abrindo portas para novas histórias.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_01.zip" download>Baixar post completo (.zip)</a></section><section id="s02" class="post isdone"><div class="ph"><span class="day">Qui 03/12 · 12h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">ALPHA2</span></div>
+<h2>Alphaville 2 (2502)</h2><div class="reel"><video src="p02_reels.mp4" poster="p02_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Reels: você posta pelo app, com a música do momento.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville 2. 1.012 m² de arquitetura contemporânea.
+
+Projeto de Ricardo Calejo e Guilherme Gabriel, interiores de Giovana Santi e paisagismo de Juliana Fellin.
+
+🔹 5 suítes e elevador para os três pavimentos
+🔹 Mármore travertino romano nas áreas sociais
+🔹 Cozinha Dell Anno e adega
+🔹 Automação com controle por app e Alexa
+🔹 Energia solar, gerador e aquecimento solar e a gás
+🔹 10 vagas
+
+📍 Alphaville 2 | Barueri
+💰 R$ 26.000.000
+
+💬 Comente ALPHA2 e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_02.zip" download>Baixar post completo (.zip)</a></section><section id="s03" class="post isdone"><div class="ph"><span class="day">Qui 03/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">MANSAO</span></div>
+<h2>Tamboré 3 (2891)</h2><div class="car"><div class="track"><img src="p03_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p03_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy><img src="p03_12.jpg" alt="Card 12" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/12</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Tamboré 3. Uma casa assinada pela RG Arquitetos, entregue mobiliada e decorada.
+
+🔹 1.363 m² construídos em terreno de 1.151 m²
+🔹 5 suítes com closet
+🔹 Suíte master com banheiros independentes e banheira
+🔹 Living com pé-direito de 3,95 m
+🔹 Cinema, adega climatizada, academia e sauna
+🔹 Elevador para 8 pessoas
+🔹 7 vagas cobertas
+
+📍 Tamboré 3 | Alphaville
+💰 R$ 72.000.000
+
+💬 Comente MANSAO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_03.zip" download>Baixar post completo (.zip)</a></section><section id="s04" class="post isdone"><div class="ph"><span class="day">Dom 06/12 · 18h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">GENESIS2</span></div>
+<h2>Gênesis 2 (2761)</h2><div class="reel"><video src="p05_reels.mp4" poster="p05_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Reels: você posta pelo app, com a música do momento.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 2. Vista panorâmica de todos os ambientes sociais.
+
+🔹 1.301 m² construídos
+🔹 4 suítes, a master com escritório, sala de banho e closet duplo
+🔹 Living com lareira e total integração
+🔹 Adega, home theater e sport bar
+🔹 Piscina, sauna, jacuzzi e academia
+🔹 Elevador
+🔹 Totalmente mobiliada
+
+📍 Gênesis 2 | Alphaville
+💰 R$ 29.900.000
+
+💬 Comente GENESIS2 e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_05.zip" download>Baixar post completo (.zip)</a></section><section id="s05" class="post isdone"><div class="ph"><span class="day">Seg 07/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">TAMBORE3</span></div>
+<h2>Tamboré 3 (2881)</h2><div class="car"><div class="track"><img src="p06_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p06_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p06_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/10</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Tamboré 3. Projeto do arquiteto Fernando Poles, com mobiliário de Jade Almeida.
+
+🔹 1.170 m² construídos em terreno de 1.000 m²
+🔹 5 suítes amplas
+🔹 Acabamento em mármore navona
+🔹 Living para 4 ambientes, home theater e adega
+🔹 Elevador e aspiração central
+🔹 Piscina aquecida, sauna e espaço gourmet
+🔹 10 vagas com ponto para carro elétrico
+
+📍 Tamboré 3 | Alphaville
+💰 R$ 32.000.000
+
+💬 Comente TAMBORE3 e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_06.zip" download>Baixar post completo (.zip)</a></section><section id="s06" class="post isdone"><div class="ph"><span class="day">Ter 08/12 · 12h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">SOLAIA</span></div>
+<h2>Villa Solaia (2990)</h2><div class="reel"><video src="p08_reels.mp4" poster="p08_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Reels: você posta pelo app, com a música do momento.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Villa Solaia. Casa nova, pronta para receber a sua mudança.
+
+🔹 480 m² construídos em terreno de 576 m²
+🔹 5 suítes e escritório no térreo
+🔹 Marcenaria em toda a casa
+🔹 Ar-condicionado Daikin em todos os ambientes
+🔹 Automação e persianas elétricas
+🔹 Piscina e churrasqueira
+
+📍 Villa Solaia | Barueri
+💰 R$ 12.900.000
+
+💬 Comente SOLAIA e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_08.zip" download>Baixar post completo (.zip)</a></section><section id="s07" class="post isdone"><div class="ph"><span class="day">Ter 08/12 · 18h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">GENESIS1</span></div>
+<h2>Gênesis 1 (parceria)</h2><div class="car"><div class="track"><img src="p12_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p12_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="p12_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/11</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 1. Sala com pé-direito duplo, acabamentos nobres e energia solar com bateria.
+
+🔹 437 m² de área privativa
+🔹 5 dormitórios, sendo 4 suítes, todos com closet
+🔹 Espaço gourmet e cozinha integrada
+🔹 Piscina com aquecimento
+🔹 18 placas solares com bateria de 14 kWh
+🔹 Mobiliada nas áreas sociais
+🔹 4 vagas
+
+📍 Gênesis 1 | Alphaville
+💰 R$ 6.200.000
+
+💬 Comente GENESIS1 e receba as fotos completas no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_12.zip" download>Baixar post completo (.zip)</a></section><section id="s08" class="post isdone"><div class="ph"><span class="day">Qua 09/12 · 13h</span><span class="fmt">Reels</span><span class="done">✓ postado</span><span class="kw">ALPHAZERO</span></div>
+<h2>Alphaville Zero, tour com Robson (vídeo)</h2><div class="reel"><video src="pD1_reels.mp4" poster="pD1_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Reels: você posta pelo app, com a música do momento.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville Zero. Pé-direito duplo, elevador e piscina com borda infinita.
+
+🔹 5 suítes e 7 banheiros
+🔹 Living integrado com pé-direito duplo
+🔹 Home theater e sauna
+🔹 Elevador
+🔹 Piscina com borda infinita
+🔹 4 vagas
+
+📍 Alphaville Zero | Alphaville
+💰 R$ 16M
+💵 R$ 100 mil locação
+
+💬 Comente ALPHAZERO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D1.zip" download>Baixar post completo (.zip)</a></section><section id="s09" class="post isdone"><div class="ph"><span class="day">Qua 09/12 · 18h</span><span class="fmt">Foto</span><span class="done">✓ postado</span><span class="kw">PROJETORG</span></div>
+<h2>Alphaville Zero ao anoitecer (foto)</h2><div class="car"><div class="track"><img src="pD4_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"></div><span class="count">1/1</span></div><div class="dots"><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville Zero, ao anoitecer.
+
+Projeto R|G, 962 m², 5 suítes e piscina aquecida.
+
+💬 Comente PROJETORG e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D4.zip" download>Baixar post completo (.zip)</a></section><section id="s10" class="post isdone"><div class="ph"><span class="day">Qui 10/12 · 12h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">GENESISALTO</span></div>
+<h2>Gênesis 2, parte alta com vista</h2><div class="car"><div class="track"><img src="pD3_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="pD3_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="pD3_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/11</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Gênesis 2. Recém-finalizada, na parte alta do condomínio, com vista para a mata.
+
+🔹 492 m² de área privativa
+🔹 4 suítes, a master com vista para a mata
+🔹 Cozinha ampla com ilha
+🔹 Piscina e espaço gourmet ensolarados
+🔹 Alameda tranquila e sem saída
+
+📍 Gênesis 2 | Alphaville
+💰 R$ 9.700.000
+
+💬 Comente GENESISALTO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D3.zip" download>Baixar post completo (.zip)</a></section><section id="s12" class="post isdone"><div class="ph"><span class="day">Sex 11/12 · 12h</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw off">sem automação</span></div>
+<h2>Guia: antes de comprar</h2><div class="car"><div class="track"><img src="p07_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="p07_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="p07_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/6</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Antes de comprar casa em Alphaville, olhe estes 5 pontos.
+
+São as perguntas que a gente faz em toda visita.
+
+🔹 Onde bate o sol da manhã
+🔹 Posição do lote dentro do residencial
+🔹 O que pode ser construído no lote ao lado
+🔹 O que a taxa de condomínio realmente inclui
+🔹 Se a construção está averbada na matrícula
+
+Salve para a sua próxima visita.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_07.zip" download>Baixar post completo (.zip)</a></section><section id="s13" class="post isdone"><div class="ph"><span class="day">Sex 11/12 · postado</span><span class="fmt">Carrossel</span><span class="done">✓ postado</span><span class="kw">ALPHAZERO</span></div>
+<h2>Alphaville Zero, fotos da casa do tour com Robson</h2><div class="car"><div class="track"><img src="pAZ_01.jpg" alt="Card 1" width="1080" height="1350" decoding="async"><img src="pAZ_02.jpg" alt="Card 2" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_03.jpg" alt="Card 3" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_04.jpg" alt="Card 4" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_05.jpg" alt="Card 5" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_06.jpg" alt="Card 6" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_07.jpg" alt="Card 7" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_08.jpg" alt="Card 8" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_09.jpg" alt="Card 9" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_10.jpg" alt="Card 10" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_11.jpg" alt="Card 11" width="1080" height="1350" decoding="async" loading=lazy><img src="pAZ_12.jpg" alt="Card 12" width="1080" height="1350" decoding="async" loading=lazy></div><span class="count">1/12</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Alphaville Zero. Pé-direito duplo, elevador e piscina com borda infinita.
+
+🔹 5 suítes e 7 banheiros
+🔹 Living integrado com pé-direito duplo
+🔹 Home theater e sauna
+🔹 Elevador
+🔹 Piscina com borda infinita
+🔹 4 vagas
+
+📍 Alphaville Zero | Alphaville
+💰 Venda R$ 16.000.000 | Locação R$ 100.000/mês
+
+💬 Comente ALPHAZERO e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_AZ.zip" download>Baixar post completo (.zip)</a></section><section id="s11" class="post isdone"><div class="ph"><span class="day">Qui 10/12 · 18h</span><span class="fmt">Reels</span><span class="done">apagado a pedido do proprietário</span><span class="kw">SOUL</span></div>
+<h2>Soul Itapecuru, apartamento para locação (vídeo)</h2><div class="reel"><video src="pD6_reels.mp4" poster="pD6_capa.jpg" controls playsinline preload="metadata" width="1080" height="1920"></video></div><p class="note">Reels: você posta pelo app, com a música do momento.</p>
+<div class="box"><div class="bh"><b>Legenda</b><button class="copy">Copiar</button></div><div class="txt">Soul Itapecuru. 50 m², 100% mobiliado e decorado, pronto para morar.
+
+🔹 1 suíte
+🔹 Lavabo
+🔹 1 vaga
+🔹 Totalmente mobiliado e decorado
+
+📍 Soul Itapecuru | Alphaville
+💰 Locação: pacote R$ 7.500/mês
+
+💬 Comente SOUL e receba todas as informações do imóvel no direct.
+
+#nortelar #nortelaralphaville #alphaville #altopadrao #casasalphaville</div></div><a class="dl" style="margin:10px 16px 0" href="dl_D6.zip" download>Baixar post completo (.zip)</a></section><section id="destaques" class="post"><h2>Destaques</h2><div class="dest"><p class="intro" style="padding:0">O primeiro story de cada destaque. Toque para ver em tela cheia.</p><div class="stories" id="st"></div></div></section>
+</div>
+<div id="lb"><span class="lc"></span><button class="x" aria-label="Fechar">×</button><div class="lt"></div></div>
+<script>
+document.querySelectorAll('.car').forEach(c=>{const t=c.querySelector('.track'),n=t.children.length,cnt=c.querySelector('.count'),d=c.nextElementSibling.children;d[0].classList.add('on');let cur=0;
+t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur){d[cur].classList.remove('on');d[i].classList.add('on');cur=i;cnt.textContent=(i+1)+'/'+n}},{passive:true});
+t.addEventListener('click',e=>{if(e.target.tagName==='IMG')open([...t.children].map(i=>i.getAttribute('src')),[...t.children].indexOf(e.target))})});
+const lb=document.getElementById('lb'),lt=lb.querySelector('.lt'),lc=lb.querySelector('.lc');let y=0;
+function open(srcs,i){lt.innerHTML=srcs.map(s=>'<div><img src="'+s+'"></div>').join('');y=scrollY;lb.classList.add('on');document.body.style.overflow='hidden';lt.scrollLeft=i*lt.clientWidth;lc.textContent=srcs.length>1?(i+1)+'/'+srcs.length:'';
+lt.onscroll=()=>{if(srcs.length>1)lc.textContent=(Math.round(lt.scrollLeft/lt.clientWidth)+1)+'/'+srcs.length}}
+function close(){lb.classList.remove('on');document.body.style.overflow='';lt.innerHTML=''}
+lb.querySelector('.x').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('.gridcap img').forEach(im=>im.onclick=()=>open([im.dataset.full],0));
+const hl=[...document.querySelectorAll('.hl')],st=document.getElementById('st');
+hl.forEach((b,i)=>{b.onclick=()=>open(hl.map(x=>x.dataset.src),i);const c=document.createElement('button');c.innerHTML='<img loading="lazy" src="'+b.dataset.src+'">'+b.querySelector('span').textContent;c.onclick=b.onclick;st.appendChild(c)});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.closest('.box').querySelector('.txt').innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.box').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',1800)});
+document.querySelectorAll('.tc[data-slides] .tm img').forEach(im=>im.onclick=()=>open(im.closest('.tc').dataset.slides.split(','),0));
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.tc[data-slides] .tm img').forEach(im=>im.onclick=()=>open(im.closest('.tc').dataset.slides.split(','),0));
+document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+</script><script>document.querySelectorAll('a.pp').forEach(a=>a.onclick=async e=>{e.preventDefault();if(a.dataset.busy)return;a.dataset.busy=1;const n=+a.dataset.parts,name=a.dataset.name,t=a.textContent,bufs=[];try{for(let i=0;i<n;i++){a.textContent='Baixando '+(i+1)+'/'+n+'…';const r=await fetch(name+'.part'+String(i).padStart(2,'0'));if(!r.ok)throw 0;bufs.push(await r.blob())}const u=URL.createObjectURL(new Blob(bufs,{type:'video/mp4'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();a.textContent='Pronto';const v=a.closest('.tc').querySelector('video');if(v){v.src=u}}catch(err){a.textContent='Erro, tente de novo'}setTimeout(()=>{a.textContent=t;delete a.dataset.busy},4000)})</script></body></html>

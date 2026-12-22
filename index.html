@@ -72,11 +72,11 @@ const DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],T={c
 const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const cur=s=>{const d=dt(s);return `${d.getDate()}/${String(d.getMonth()+1).padStart(2,'0')}`};
 const h=s=>s.replace(':00','h').replace(':','h').replace(/^0/,'');
-let S={},conta=D.find(c=>'#'+c.id===location.hash)?.id||'al',quem=ls.g('quem')||'Robson',v=ls.g('v')||'grade',timer;
+let S={},conta=D.find(c=>'#'+c.id===location.hash)?.id||'al',quem=ls.g('quem')==='João'?'João':'Robson',v=ls.g('v')||'grade',timer;
 const C=()=>D.find(c=>c.id===conta),st=id=>S[id]?.status||'pendente',plan=c=>c.posts.filter(p=>p.data);
 function toast(m,er){const t=$('#t');t.textContent=m;t.className='on'+(er?' e':'');clearTimeout(timer);timer=setTimeout(()=>t.className='',er?5000:2200)}
 function tabs(){$('#tabs').innerHTML=D.map(c=>{const p=plan(c),a=p.filter(x=>st(x.id)==='aprovado').length;return `<button role="tab" data-c="${c.id}" aria-selected="${c.id===conta}">${c.nome}<small>${a} de ${p.length}</small></button>`}).join('')}
-function who(){$('#who').innerHTML='<span>Aprovando como</span>'+['Robson','Bruno','João'].map(n=>`<button aria-pressed="${n===quem}" data-q="${n}">${n}</button>`).join('')}
+function who(){$('#who').innerHTML='<span>Aprovando como</span>'+['Robson','João'].map(n=>`<button aria-pressed="${n===quem}" data-q="${n}">${n}</button>`).join('')}
 function falha(id){const p=C().posts.find(x=>x.id===id),n=document.querySelector(`#n-${id}`)?.value||'';toast('Não salvou. Mande pelo WhatsApp ou tente de novo.',1);const a=document.getElementById(id).querySelector('.ac');if(!a.querySelector('.zap')){const l=document.createElement('a');l.className='b zap';l.style.marginTop='8px';l.target='_blank';l.href='https://wa.me/?text='+encodeURIComponent(`${n?'AJUSTE':'APROVADO'}: ${p.titulo} (@${C().ig}${p.data?', '+cur(p.data)+' '+h(p.hora):''})${n?'\n'+n:''}`);l.textContent='Mandar por WhatsApp';a.append(l)}}
 const badge=id=>{const s=st(id);return s==='pendente'?'':`<span class="s ${s}" title="${s==='aprovado'?'Aprovado':'Pediu ajuste'}">${s==='aprovado'?I.ok:I.aj}</span>`};
 function feed(){const c=C(),pl=[...plan(c)].reverse(),old=c.atual,pin=old.filter(o=>o.pin);
